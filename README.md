@@ -4,6 +4,10 @@
 
 Nemo helps people understand where their money goes, plan their monthly budget and make better everyday financial decisions. Users set up a financial profile through a short guided conversation (or by uploading a bank statement), see their finances at a glance, and talk to **Nemo**, a friendly animated AI character that answers questions using the user's own financial data.
 
+<p align="center">
+  <img src="assets/nemo-mascot.png" alt="Nemo, the mint blob mascot" width="280" />
+</p>
+
 ---
 
 ## Features
