@@ -1,3 +1,5 @@
+import * as Haptics from 'expo-haptics';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
   ActivityIndicator,
@@ -11,8 +13,6 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import * as Haptics from 'expo-haptics';
 import { supabase } from '../lib/supabase';
 import { colors, radius } from '../lib/theme';
 import { Nemo } from './Nemo';
