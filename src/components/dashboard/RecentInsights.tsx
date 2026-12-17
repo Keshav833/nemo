@@ -1,4 +1,5 @@
-// Recent transactions list + computed insight cards.
+// Recent transactions card (single bordered card, divided rows) +
+// computed insight cards in the warning-container style.
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -6,31 +7,33 @@ import * as Haptics from 'expo-haptics';
 import { SectionTitle } from './bits';
 import { categoryLabel } from '../../lib/categories';
 import { formatDate, formatINR } from '../../lib/money';
-import { colors, radius } from '../../lib/theme';
+import { colors, fonts, radius, space } from '../../lib/theme';
 import type { DashboardData } from '../../lib/use-dashboard';
 import type { Transaction } from '../../lib/data/transactions';
 
-// Category -> Ionicons glyph for the recent list
-const CATEGORY_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
-  housing: 'home',
-  groceries: 'cart',
-  transport: 'car-sport',
-  utilities: 'flash',
-  shopping: 'bag-handle',
-  entertainment: 'film',
-  subscriptions: 'repeat',
-  healthcare: 'medkit',
-  debt: 'card',
-  other: 'ellipse',
+// Category -> Ionicons glyph + tinted chip colors for the recent list
+const CATEGORY_ICONS: Record<string, { icon: keyof typeof Ionicons.glyphMap; bg: string; fg: string }> = {
+  housing: { icon: 'home', bg: colors.subtle, fg: colors.subtleText },
+  groceries: { icon: 'cart', bg: colors.primaryTint, fg: colors.primaryText },
+  transport: { icon: 'car-sport', bg: colors.subtle, fg: colors.subtleText },
+  utilities: { icon: 'flash', bg: colors.subtle, fg: colors.subtleText },
+  shopping: { icon: 'bag-handle', bg: colors.subtle, fg: colors.subtleText },
+  entertainment: { icon: 'film', bg: colors.warningContainer, fg: colors.warningText },
+  subscriptions: { icon: 'repeat', bg: colors.dangerContainer, fg: colors.dangerContainerText },
+  healthcare: { icon: 'medkit', bg: colors.dangerContainer, fg: colors.dangerContainerText },
+  debt: { icon: 'card', bg: colors.warningContainer, fg: colors.warningText },
+  other: { icon: 'ellipse', bg: colors.subtle, fg: colors.subtleText },
 };
 
-function RecentRow({ tx }: { tx: Transaction }) {
+function RecentRow({ tx, first }: { tx: Transaction; first: boolean }) {
   const isIncome = tx.type === 'income';
-  const icon = isIncome ? 'arrow-down-circle' : (CATEGORY_ICONS[tx.category ?? ''] ?? 'ellipse');
+  const meta = isIncome
+    ? { icon: 'arrow-down-circle' as const, bg: colors.primaryContainer, fg: colors.primaryText }
+    : (CATEGORY_ICONS[tx.category ?? ''] ?? CATEGORY_ICONS.other);
   return (
-    <View style={styles.row}>
-      <View style={[styles.iconWrap, { backgroundColor: isIncome ? '#E7F6EF' : colors.bg }]}>
-        <Ionicons name={icon} size={18} color={isIncome ? colors.primaryDark : colors.muted} />
+    <View style={[styles.row, !first && styles.rowBorder]}>
+      <View style={[styles.iconWrap, { backgroundColor: meta.bg }]}>
+        <Ionicons name={meta.icon} size={19} color={meta.fg} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.rowTitle} numberOfLines={1}>
@@ -41,7 +44,7 @@ function RecentRow({ tx }: { tx: Transaction }) {
           {tx.category && tx.type === 'expense' ? ` · ${categoryLabel(tx.category)}` : ''}
         </Text>
       </View>
-      <Text style={[styles.rowAmount, isIncome && { color: colors.primaryDark }]}>
+      <Text style={[styles.rowAmount, isIncome && { color: colors.primaryText }]}>
         {isIncome ? '+' : '-'}
         {formatINR(Number(tx.amount))}
       </Text>
@@ -68,7 +71,11 @@ export function RecentSection({ data }: { data: DashboardData }) {
       {data.recent.length === 0 ? (
         <Text style={styles.empty}>No transactions yet — they will show up here.</Text>
       ) : (
-        data.recent.map((tx) => <RecentRow key={tx.id} tx={tx} />)
+        <View style={styles.card}>
+          {data.recent.map((tx, i) => (
+            <RecentRow key={tx.id} tx={tx} first={i === 0} />
+          ))}
+        </View>
       )}
     </View>
   );
@@ -81,9 +88,7 @@ export function InsightsSection({ data }: { data: DashboardData }) {
       <SectionTitle>Insights</SectionTitle>
       {data.insights.map((insight) => (
         <View key={insight.id} style={styles.insightCard}>
-          <View style={styles.insightIcon}>
-            <Ionicons name="bulb" size={16} color="#B45309" />
-          </View>
+          <Ionicons name="bulb" size={21} color={colors.warningText} style={{ marginTop: 1 }} />
           <View style={{ flex: 1 }}>
             <Text style={styles.insightTitle}>{insight.title}</Text>
             <Text style={styles.insightBody}>{insight.body}</Text>
@@ -96,41 +101,38 @@ export function InsightsSection({ data }: { data: DashboardData }) {
 
 const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  seeAll: { fontSize: 13, fontWeight: '700', color: colors.primaryDark, marginBottom: 10 },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  seeAll: { fontFamily: fonts.label, fontSize: 14, color: colors.primaryText, marginBottom: 12 },
+  card: {
     backgroundColor: colors.card,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 12,
-    marginBottom: 8,
+    overflow: 'hidden',
   },
-  iconWrap: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginRight: 10 },
-  rowTitle: { fontSize: 14, fontWeight: '600', color: colors.text },
-  rowSub: { fontSize: 11, color: colors.muted, marginTop: 2 },
-  rowAmount: { fontSize: 14, fontWeight: '700', color: colors.text },
-  empty: { fontSize: 13, color: colors.muted },
+  row: { flexDirection: 'row', alignItems: 'center', padding: space.lg, gap: space.md },
+  rowBorder: { borderTopWidth: 1, borderTopColor: colors.border },
+  iconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rowTitle: { fontFamily: fonts.label, fontSize: 15, color: colors.text },
+  rowSub: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText, marginTop: 2 },
+  rowAmount: { fontFamily: fonts.label, fontSize: 15, color: colors.text },
+  empty: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText },
   insightCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: '#FFFDF5',
-    borderRadius: radius.md,
+    gap: space.md,
+    backgroundColor: colors.warningContainer,
+    borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: '#F3E3B8',
-    padding: 12,
-    marginBottom: 8,
+    borderColor: colors.border,
+    padding: space.lg,
+    marginBottom: space.sm,
   },
-  insightIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: '#FFF4E0',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 10,
-  },
-  insightTitle: { fontSize: 13, fontWeight: '700', color: colors.text },
-  insightBody: { fontSize: 12, color: colors.muted, marginTop: 2, lineHeight: 17 },
+  insightTitle: { fontFamily: fonts.label, fontSize: 15, color: colors.warningContainerText },
+  insightBody: { fontFamily: fonts.body, fontSize: 13, color: colors.warningContainerText, marginTop: space.xs, lineHeight: 18 },
 });

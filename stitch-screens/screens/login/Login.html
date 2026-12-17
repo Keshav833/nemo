@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — Nemo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 0.8s linear infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-md mx-auto px-gutter-xl py-gutter-xl flex flex-col justify-center gap-gutter-xl">
+    <div class="flex flex-col items-center text-center gap-gutter-md">
+      <!-- Nemo Mascot (~96px, switches happy <-> worried on error) -->
+      <div id="nemo-avatar" class="w-[96px] h-[96px] flex items-center justify-center">
+        <!-- Happy SVG -->
+        <svg id="nemo-happy" viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M148 104 C172 82, 184 86, 178 106 C184 126, 172 130, 148 110 Z" fill="#0B8F69" />
+          <path d="M84 54 C92 32, 118 34, 122 56 Z" fill="#0B8F69" />
+          <ellipse cx="100" cy="106" rx="58" ry="50" fill="#12B886" />
+          <ellipse cx="96" cy="124" rx="38" ry="24" fill="#BDFFDE" opacity="0.55" />
+          <path d="M48 104 C22 92, 18 112, 34 122 C44 128, 52 118, 52 110 Z" fill="#0B8F69" />
+          <circle cx="78" cy="96" r="9" fill="#FFFFFF" />
+          <circle cx="80" cy="96" r="5" fill="#0F1B2D" />
+          <circle cx="114" cy="96" r="9" fill="#FFFFFF" />
+          <circle cx="116" cy="96" r="5" fill="#0F1B2D" />
+          <path d="M86 112 Q96 122 106 112" stroke="#0F1B2D" stroke-width="4" stroke-linecap="round" fill="none" />
+        </svg>
+        <!-- Worried SVG -->
+        <svg id="nemo-worried" hidden viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M148 104 C172 82, 184 86, 178 106 C184 126, 172 130, 148 110 Z" fill="#0B8F69" />
+          <path d="M84 54 C92 32, 118 34, 122 56 Z" fill="#0B8F69" />
+          <ellipse cx="100" cy="106" rx="58" ry="50" fill="#12B886" />
+          <ellipse cx="96" cy="124" rx="38" ry="24" fill="#BDFFDE" opacity="0.55" />
+          <circle cx="78" cy="96" r="9" fill="#FFFFFF" />
+          <circle cx="80" cy="98" r="5" fill="#0F1B2D" />
+          <circle cx="114" cy="96" r="9" fill="#FFFFFF" />
+          <circle cx="116" cy="98" r="5" fill="#0F1B2D" />
+          <path d="M68 83 L84 87" stroke="#0F1B2D" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M124 83 L108 87" stroke="#0F1B2D" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M86 118 Q96 110 106 118" stroke="#0F1B2D" stroke-width="4" stroke-linecap="round" fill="none" />
+          <!-- Sweat drop -->
+          <path d="M140 70 C145 78, 148 84, 140 88 C132 84, 135 78, 140 70 Z" fill="#D7E3FC" stroke="#0F1B2D" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Welcome back</h1>
+        <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">Log in to see your finances.</p>
+      </div>
+    </div>
+
+    <form id="login-form" novalidate class="flex flex-col gap-gutter-lg">
+      <p id="form-error" hidden role="alert" class="rounded-md bg-danger-container text-on-danger-container px-gutter-lg py-gutter-md font-body text-body-sm" data-design-text-token="body-sm">
+        Incorrect email or password. Please try again.
+      </p>
+
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-muted-text text-[20px] absolute left-gutter-lg pointer-events-none">mail</span>
+          <input
+            id="email"
+            type="email"
+            value="aarav.sharma@example.in"
+            placeholder="you@example.in"
+            inputmode="email"
+            class="w-full rounded-md border border-border bg-surface-card pl-11 pr-gutter-lg py-gutter-md font-body text-body-md text-on-surface placeholder:text-muted-text focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+          >
+        </div>
+        <span id="email-error" hidden role="alert" class="font-body text-body-sm text-danger-text" data-design-text-token="body-sm">Enter a valid email address.</span>
+      </label>
+
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="w-full flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-muted-text text-[20px] absolute left-gutter-lg pointer-events-none">lock</span>
+          <input
+            id="password"
+            type="password"
+            value="••••••••"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            class="w-full rounded-md border border-border bg-surface-card pl-11 pr-11 py-gutter-md font-body text-body-md text-on-surface placeholder:text-muted-text focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+          >
+          <button type="button" id="toggle-pw" aria-label="Show password" class="absolute right-gutter-md text-muted-text hover:text-on-surface p-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+        <span id="password-error" hidden role="alert" class="font-body text-body-sm text-danger-text" data-design-text-token="body-sm">Password must be at least 6 characters.</span>
+      </label>
+
+      <!-- COMPONENT: button-primary -->
+      <button
+        id="login-submit"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="submit"
+        class="w-full mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-lg rounded-pill bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark hover:text-surface-card active:scale-95 transition-transform duration-tap-feedback ease-tap-feedback disabled:opacity-50"
+      >
+        <span id="login-spinner" hidden class="spinner w-4 h-4 border-2 border-on-primary border-t-transparent rounded-full"></span>
+        <span id="login-label" data-design-text-token="label-lg">Log in</span>
+      </button>
+    </form>
+
+    <p class="text-center font-body text-body-sm text-muted-text" data-design-text-token="body-sm">
+      New here?
+      <a href="../signup/Signup.html" class="font-label text-label-lg text-primary-text hover:underline ml-gutter-xs" data-design-text-token="label-lg">Create an account</a>
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const emailInput = document.getElementById('email');
+    const pwInput = document.getElementById('password');
+    const emailErr = document.getElementById('email-error');
+    const pwErr = document.getElementById('password-error');
+    const formErr = document.getElementById('form-error');
+    const happy = document.getElementById('nemo-happy');
+    const worried = document.getElementById('nemo-worried');
+    const btn = document.getElementById('login-submit');
+    const spinner = document.getElementById('login-spinner');
+    const btnLabel = document.getElementById('login-label');
+
+    document.getElementById('toggle-pw').addEventListener('click', () => {
+      pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+      emailErr.hidden = true;
+      pwErr.hidden = true;
+      formErr.hidden = true;
+
+      if (!emailInput.value.includes('@')) {
+        emailErr.hidden = false;
+        valid = false;
+      }
+      if (pwInput.value.length < 6) {
+        pwErr.hidden = false;
+        valid = false;
+      }
+
+      if (!valid) {
+        happy.hidden = true;
+        worried.hidden = false;
+        return;
+      }
+
+      happy.hidden = false;
+      worried.hidden = true;
+      btn.disabled = true;
+      spinner.hidden = false;
+      btnLabel.textContent = 'Logging in...';
+      setTimeout(() => {
+        window.location.href = '../home/Home.html';
+      }, 650);
+    });
+  </script>
+</body>
+</html>

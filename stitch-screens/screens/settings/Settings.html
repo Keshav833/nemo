@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Nemo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-md mx-auto pb-32 flex flex-col">
+    <!-- Atmospheric Top Header -->
+    <header class="relative overflow-hidden bg-gradient-to-b from-on-surface via-on-primary-tint to-primary-text text-surface-card px-page-margin pt-gutter-xl pb-gutter-xl flex flex-col gap-gutter-xs">
+      <div aria-hidden="true" class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary/25 blur-2xl"></div>
+      <h1 class="relative font-headline text-headline-lg text-surface-card" data-design-text-token="headline-lg">Settings</h1>
+      <p class="relative font-body text-body-md text-primary-container" data-design-text-token="body-md">aarav.sharma@example.in</p>
+    </header>
+
+    <!-- Rounded-top Surface Sheet -->
+    <div class="relative -mt-4 rounded-t-lg bg-surface px-page-margin pt-gutter-lg flex-1 flex flex-col justify-between gap-section">
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-pill bg-surface-subtle text-on-surface-subtle flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            </span>
+            <span class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Profile</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Coming soon</span>
+        </article>
+
+        <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-pill bg-surface-subtle text-on-surface-subtle flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            </span>
+            <span class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Notifications</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Coming soon</span>
+        </article>
+
+        <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-pill bg-surface-subtle text-on-surface-subtle flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            </span>
+            <span class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Privacy &amp; data</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Coming soon</span>
+        </article>
+      </div>
+
+      <!-- Red pill Log out button -->
+      <div class="pt-gutter-lg">
+        <a
+          href="../welcome/Welcome.html"
+          data-component-id="button-destructive"
+          data-component-type="button"
+          data-component-variant="destructive"
+          class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-pill bg-danger-container text-on-danger-container border border-danger font-label text-label-lg hover:bg-danger hover:text-on-danger active:scale-95 transition-transform duration-tap-feedback"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Log out</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- 8. Floating pill bottom tab bar (reference-inspired) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-3 left-0 right-0 z-30 max-w-md mx-auto px-page-margin pointer-events-none">
+    <div class="pointer-events-auto grid grid-cols-4 items-center rounded-pill bg-surface-card border border-border shadow-xl p-gutter-xs">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-0.5 py-gutter-xs rounded-pill text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../money/Money.html" class="flex flex-col items-center gap-0.5 py-gutter-xs rounded-pill text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Money</span>
+      </a>
+      <a href="../nemo/Nemo.html" class="flex flex-col items-center gap-0.5 py-gutter-xs rounded-pill text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">set_meal</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Nemo</span>
+      </a>
+      <a href="../settings/Settings.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-gutter-xs rounded-pill bg-on-surface text-surface-card">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </div>
+  </nav>
+</body>
+</html>

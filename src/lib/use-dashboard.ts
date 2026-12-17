@@ -3,6 +3,7 @@
 // All numbers come from real data — missing data shows as null -> "—" in UI.
 import { useCallback, useEffect, useState } from 'react';
 import type { Mood } from '../components/Nemo';
+import { supabase } from './supabase';
 import { currentMonth, formatINR, monthlyFromFrequency } from './money';
 import { categoryLabel } from './categories';
 import { getProfile, type Profile } from './data/profiles';
@@ -70,7 +71,7 @@ export function useDashboard(): DashboardState {
     setError(null);
     try {
       const month = currentMonth();
-      const [profile, incomes, expenses, budgets, goals, recent, estimates] = await Promise.all([
+      const [profileRow, incomes, expenses, budgets, goals, recent, estimates] = await Promise.all([
         getProfile(),
         listIncomes(),
         listExpenses(month), // all expense rows; we filter confirmed below
@@ -79,6 +80,16 @@ export function useDashboard(): DashboardState {
         listRecentTransactions(5),
         listExpenseEstimates(),
       ]);
+
+      // Fall back to the signup metadata name when the profile row has none
+      let profile = profileRow;
+      if (profile && !profile.name) {
+        const { data } = await supabase.auth.getUser();
+        const metaName = data.user?.user_metadata?.name;
+        if (typeof metaName === 'string' && metaName.trim()) {
+          profile = { ...profile, name: metaName.trim() };
+        }
+      }
 
       setData(assemble({ profile, incomes, expenses, budgets, goals, recent, estimates, month }));
     } catch (e) {

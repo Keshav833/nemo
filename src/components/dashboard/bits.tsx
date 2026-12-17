@@ -1,7 +1,7 @@
 // Small shared pieces for the dashboard: section titles, data-source tags,
 // pulsing skeletons, and an animated count-up number.
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -9,7 +9,7 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
-import { colors, radius } from '../../lib/theme';
+import { colors, fonts, radius } from '../../lib/theme';
 import { formatINR } from '../../lib/money';
 
 export function SectionTitle({ children }: { children: string }) {
@@ -18,14 +18,9 @@ export function SectionTitle({ children }: { children: string }) {
 
 // Little pill labelling where a number came from: Actual / Estimated / Calculated
 export function SourceTag({ kind }: { kind: 'actual' | 'estimated' | 'calculated' }) {
-  const meta = {
-    actual: { label: 'Actual', bg: '#E7F6EF', fg: colors.primaryDark },
-    estimated: { label: 'Estimated', bg: '#FFF4E0', fg: '#B45309' },
-    calculated: { label: 'Calculated', bg: '#E8F0FE', fg: '#1D4ED8' },
-  }[kind];
   return (
-    <View style={[styles.tag, { backgroundColor: meta.bg }]}>
-      <Text style={[styles.tagText, { color: meta.fg }]}>{meta.label}</Text>
+    <View style={styles.tag}>
+      <Text style={styles.tagText}>{kind === 'calculated' ? 'Calculated' : kind === 'estimated' ? 'Estimated' : 'Actual'}</Text>
     </View>
   );
 }
@@ -45,10 +40,12 @@ export function CountUp({
   value,
   format = (n: number) => formatINR(Math.round(n)),
   duration = 700,
+  style,
 }: {
   value: number;
   format?: (n: number) => string;
   duration?: number;
+  style?: StyleProp<TextStyle>;
 }) {
   const [display, setDisplay] = useState(0);
   const raf = useRef<number | null>(null);
@@ -67,12 +64,25 @@ export function CountUp({
     };
   }, [value, duration]);
 
-  return <Text style={styles.countUp}>{format(display)}</Text>;
+  return <Text style={[styles.countUp, style]}>{format(display)}</Text>;
 }
 
 const styles = StyleSheet.create({
-  sectionTitle: { fontSize: 17, fontWeight: '800', color: colors.text, marginBottom: 10, marginTop: 20 },
-  tag: { borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3, alignSelf: 'flex-start' },
-  tagText: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.4 },
-  countUp: { fontSize: 20, fontWeight: '800', color: colors.text },
+  sectionTitle: {
+    fontFamily: fonts.title,
+    fontSize: 17,
+    lineHeight: 22,
+    color: colors.text,
+    marginBottom: 12,
+    marginTop: 20,
+  },
+  tag: {
+    borderRadius: radius.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: 'rgba(15,27,45,0.55)',
+    alignSelf: 'flex-start',
+  },
+  tagText: { fontFamily: fonts.label, fontSize: 11, color: colors.card },
+  countUp: { fontFamily: fonts.headline, fontSize: 20, color: colors.text },
 });

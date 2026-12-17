@@ -8,7 +8,7 @@ import { ConfirmDelete } from './ConfirmDelete';
 import { IncomeForm } from './IncomeForm';
 import { FREQUENCY_LABELS } from '../../lib/categories';
 import { formatINR, monthlyFromFrequency } from '../../lib/money';
-import { colors, radius } from '../../lib/theme';
+import { colors, fonts, radius, space } from '../../lib/theme';
 import { deleteIncome, listIncomes, type Income } from '../../lib/data/incomes';
 
 export function IncomeView() {
@@ -56,36 +56,51 @@ export function IncomeView() {
       ) : error ? (
         <ErrorState message={error} onRetry={load} />
       ) : incomes.length === 0 ? (
-        <EmptyState title="No income yet" subtitle="Add your salary or other income sources." />
+        <EmptyState title="No income yet" subtitle="Add your salary or other income sources.">
+          <Pressable
+            style={({ pressed }) => [styles.addBtn, pressed && { opacity: 0.85 }]}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              setSheet({ mode: 'create' });
+            }}
+          >
+            <Text style={styles.addBtnText}>Add income</Text>
+          </Pressable>
+        </EmptyState>
       ) : (
-        <ScrollView contentContainerStyle={{ paddingBottom: 90 }}>
-          <Text style={styles.total}>
-            ≈ {formatINR(monthlyTotal)} <Text style={styles.totalLabel}>per month</Text>
-          </Text>
-          {incomes.map((income) => (
-            <Pressable
-              key={income.id}
-              style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}
-              onPress={() => setSheet({ mode: 'edit', income })}
-              onLongPress={() => setDeleteTarget(income)}
-              delayLongPress={350}
-            >
-              <View style={{ flex: 1 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                  <Text style={styles.rowTitle} numberOfLines={1}>
-                    {income.source}
+        <ScrollView contentContainerStyle={{ paddingBottom: 96, gap: space.md }}>
+          <View style={styles.totalRow}>
+            <Text style={styles.total}>≈ {formatINR(monthlyTotal)}</Text>
+            <Text style={styles.totalHint}>per month</Text>
+          </View>
+          <View style={styles.card}>
+            {incomes.map((income, i) => (
+              <Pressable
+                key={income.id}
+                style={({ pressed }) => [styles.rowWrap, i > 0 && styles.rowBorder, pressed && { opacity: 0.7 }]}
+                onPress={() => setSheet({ mode: 'edit', income })}
+                onLongPress={() => setDeleteTarget(income)}
+                delayLongPress={350}
+              >
+                <View style={{ flex: 1, gap: space.xs }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
+                    <Text style={styles.rowTitle} numberOfLines={1}>
+                      {income.source}
+                    </Text>
+                    {income.is_primary ? (
+                      <View style={styles.badge}>
+                        <Text style={styles.badgeText}>Primary</Text>
+                      </View>
+                    ) : null}
+                  </View>
+                  <Text style={styles.rowSub}>
+                    {formatINR(Number(income.amount))} · {FREQUENCY_LABELS[income.frequency] ?? income.frequency}
                   </Text>
-                  {income.is_primary ? <View style={styles.badge}>
-                    <Text style={styles.badgeText}>Primary</Text>
-                  </View> : null}
                 </View>
-                <Text style={styles.rowSub}>
-                  {formatINR(Number(income.amount))} · {FREQUENCY_LABELS[income.frequency] ?? income.frequency}
-                </Text>
-              </View>
-              <Text style={styles.rowAmount}>≈ {formatINR(monthlyFromFrequency(Number(income.amount), income.frequency))}/mo</Text>
-            </Pressable>
-          ))}
+                <Text style={styles.rowAmount}>≈ {formatINR(monthlyFromFrequency(Number(income.amount), income.frequency))}/mo</Text>
+              </Pressable>
+            ))}
+          </View>
         </ScrollView>
       )}
 
@@ -96,7 +111,7 @@ export function IncomeView() {
           setSheet({ mode: 'create' });
         }}
       >
-        <Ionicons name="add" size={28} color="#fff" />
+        <Ionicons name="add" size={26} color={colors.onPrimary} />
       </Pressable>
 
       <IncomeForm
@@ -118,39 +133,57 @@ export function IncomeView() {
 }
 
 const styles = StyleSheet.create({
-  total: { fontSize: 22, fontWeight: '800', color: colors.text, marginBottom: 12 },
-  totalLabel: { fontSize: 13, fontWeight: '600', color: colors.muted },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  totalRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm },
+  total: { fontFamily: fonts.headline, fontSize: 20, lineHeight: 26, color: colors.text },
+  totalHint: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText },
+  card: {
     backgroundColor: colors.card,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom: 8,
+    overflow: 'hidden',
   },
-  rowTitle: { fontSize: 15, fontWeight: '600', color: colors.text, flexShrink: 1 },
-  rowSub: { fontSize: 12, color: colors.muted, marginTop: 2 },
-  rowAmount: { fontSize: 13, fontWeight: '700', color: colors.primaryDark },
+  rowWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.lg,
+  },
+  rowBorder: { borderTopWidth: 1, borderTopColor: colors.border },
+  rowTitle: { fontFamily: fonts.label, fontSize: 15, color: colors.text, flexShrink: 1 },
+  rowSub: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText },
+  rowAmount: { fontFamily: fonts.label, fontSize: 15, color: colors.primaryText },
   badge: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryTint,
     borderRadius: radius.pill,
-    paddingHorizontal: 8,
+    paddingHorizontal: space.sm,
     paddingVertical: 2,
   },
-  badgeText: { color: '#fff', fontSize: 10, fontWeight: '700' },
+  badgeText: { color: colors.primaryTintText, fontFamily: fonts.label, fontSize: 11 },
+  addBtn: {
+    backgroundColor: colors.primary,
+    borderRadius: radius.pill,
+    paddingHorizontal: space.xl,
+    paddingVertical: space.md,
+    marginTop: space.lg,
+  },
+  addBtnText: { color: colors.onPrimary, fontFamily: fonts.label, fontSize: 15 },
   fab: {
     position: 'absolute',
-    right: 20,
-    bottom: 20,
+    right: space.margin,
+    bottom: 84,
     width: 56,
     height: 56,
     borderRadius: 28,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 4,
+    elevation: 6,
+    shadowColor: '#0F1B2D',
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
   },
 });

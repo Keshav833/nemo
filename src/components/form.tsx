@@ -1,8 +1,9 @@
 // Small form primitives shared by the Money tab sheets: labelled input,
-// selectable chips, and a primary save button.
+// selectable chips, and a primary save button. Stitch styling: Nunito-free
+// Commissioner labels, white inputs with border, pill chips and buttons.
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { colors, radius } from '../lib/theme';
+import { colors, fonts, radius, space } from '../lib/theme';
 
 export function Field({
   label,
@@ -14,7 +15,7 @@ export function Field({
   children: React.ReactNode;
 }) {
   return (
-    <View style={{ marginBottom: 14 }}>
+    <View style={{ marginBottom: space.lg }}>
       <Text style={styles.label}>{label}</Text>
       {children}
       {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -96,42 +97,43 @@ export function SaveButton({
         onPress();
       }}
     >
-      {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.saveText}>{label}</Text>}
+      {loading ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.saveText}>{label}</Text>}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  label: { fontSize: 13, fontWeight: '600', color: colors.muted, marginBottom: 6 },
-  error: { color: colors.danger, fontSize: 12, marginTop: 4 },
+  label: { fontFamily: fonts.label, fontSize: 15, color: colors.text, marginBottom: space.xs },
+  error: { fontFamily: fonts.body, fontSize: 13, color: colors.dangerText, marginTop: space.xs },
   input: {
     backgroundColor: colors.card,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.md,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.md,
+    fontFamily: fonts.body,
+    fontSize: 15,
     color: colors.text,
   },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   chip: {
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.card,
+    backgroundColor: colors.subtle,
     borderRadius: radius.pill,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: space.md,
+    paddingVertical: space.xs + 2,
   },
   chipSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
-  chipText: { fontSize: 13, fontWeight: '600', color: colors.muted },
-  chipTextSelected: { color: '#fff' },
+  chipText: { fontFamily: fonts.label, fontSize: 12, color: colors.text },
+  chipTextSelected: { color: colors.onPrimary },
   save: {
     backgroundColor: colors.primary,
     borderRadius: radius.pill,
-    paddingVertical: 15,
+    paddingVertical: space.lg,
     alignItems: 'center',
-    marginTop: 8,
+    marginTop: space.sm,
   },
-  saveText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  saveText: { color: colors.onPrimary, fontFamily: fonts.label, fontSize: 15, letterSpacing: 0.1 },
 });

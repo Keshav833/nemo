@@ -1,12 +1,23 @@
 import { ActivityIndicator, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import {
+  useFonts,
+  Nunito_700Bold,
+  Nunito_800ExtraBold,
+} from '@expo-google-fonts/nunito';
+import {
+  Commissioner_400Regular,
+  Commissioner_500Medium,
+  Commissioner_600SemiBold,
+} from '@expo-google-fonts/commissioner';
+import { SourceCodePro_500Medium } from '@expo-google-fonts/source-code-pro';
 import { AuthProvider, useAuth } from '../lib/auth-context';
 import { colors } from '../lib/theme';
 
 function RootNavigator() {
   const { session, loading } = useAuth();
-  // Show a spinner while the session is restored instead of a blank screen.
+  // Show a spinner while fonts/session restore instead of a blank screen.
   if (loading) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -29,6 +40,23 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
+  const [fontsLoaded] = useFonts({
+    Nunito_700Bold,
+    Nunito_800ExtraBold,
+    Commissioner_400Regular,
+    Commissioner_500Medium,
+    Commissioner_600SemiBold,
+    SourceCodePro_500Medium,
+  });
+
+  if (!fontsLoaded) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg }}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
+
   return (
     <AuthProvider>
       <StatusBar style="dark" />

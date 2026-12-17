@@ -1,15 +1,15 @@
-// Budgets segment: overall + per-category monthly budgets for the selected month.
-// Spent comes from expense transactions; bars turn amber at 80%, red when over.
+// Budgets segment: overall + per-category monthly budgets for the selected
+// month. Spent comes from expense transactions; bars turn amber at 80%,
+// red when over. The month navigator lives in the screen's gradient header.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { ErrorState, Loading } from '../feedback';
 import { ProgressBar } from '../ProgressBar';
-import { MonthNav } from './MonthNav';
 import { BudgetForm } from './BudgetForm';
 import { EXPENSE_CATEGORIES, CATEGORY_LABELS } from '../../lib/categories';
 import { formatINR } from '../../lib/money';
-import { colors, radius } from '../../lib/theme';
+import { colors, fonts, radius, space } from '../../lib/theme';
 import { listBudgets, type Budget } from '../../lib/data/budgets';
 import { listExpenses } from '../../lib/data/transactions';
 
@@ -21,7 +21,21 @@ interface BudgetRow {
   budgetId?: string;
 }
 
-export function BudgetsView({ month, onMonthChange }: { month: string; onMonthChange: (m: string) => void }) {
+const CARD = {
+  backgroundColor: colors.card,
+  borderRadius: radius.lg,
+  borderWidth: 1,
+  borderColor: colors.border,
+  padding: space.lg,
+} as const;
+
+function statusColor(ratio: number) {
+  if (ratio >= 1) return colors.dangerText;
+  if (ratio >= 0.8) return colors.warningText;
+  return colors.primaryText;
+}
+
+export function BudgetsView({ month }: { month: string }) {
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [spentByCategory, setSpentByCategory] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
@@ -75,56 +89,53 @@ export function BudgetsView({ month, onMonthChange }: { month: string; onMonthCh
     ];
   }, [budgets, spentByCategory]);
 
+  const openEditor = (row: BudgetRow) => {
+    Haptics.selectionAsync();
+    const b = budgets.find((x) => x.category === row.category) ?? null;
+    setEditing({ category: row.category, existing: b });
+  };
+
   return (
     <View style={{ flex: 1 }}>
-      <MonthNav month={month} onChange={onMonthChange} />
-
       {loading ? (
         <Loading label="Loading budgets…" />
       ) : error ? (
         <ErrorState message={error} onRetry={load} />
       ) : (
-        <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
-          {rows.map((row) => {
+        <ScrollView contentContainerStyle={{ paddingBottom: 40, gap: space.sm }}>
+          {rows.map((row, i) => {
+            const isOverall = row.category === 'overall';
             const ratio = row.budget && row.budget > 0 ? row.spent / row.budget : 0;
             const remaining = row.budget != null ? row.budget - row.spent : null;
             return (
               <Pressable
                 key={row.category}
-                style={({ pressed }) => [styles.card, pressed && { opacity: 0.8 }]}
-                onPress={() => {
-                  Haptics.selectionAsync();
-                  const b = budgets.find((x) => x.category === row.category) ?? null;
-                  setEditing({ category: row.category, existing: b });
-                }}
+                style={({ pressed }) => [CARD, pressed && { opacity: 0.8 }]}
+                onPress={() => openEditor(row)}
               >
-                <View style={styles.cardTop}>
-                  <Text style={styles.cardTitle}>{row.label}</Text>
-                  <Text style={styles.cardAmounts}>
-                    {row.budget != null ? (
-                      <>
-                        <Text style={{ color: colors.text }}>{formatINR(row.spent)}</Text>
-                        <Text style={{ color: colors.muted }}> / {formatINR(row.budget)}</Text>
-                      </>
-                    ) : (
-                      <Text style={{ color: colors.muted }}>{formatINR(row.spent)} spent</Text>
-                    )}
-                  </Text>
-                </View>
-
                 {row.budget != null ? (
                   <>
-                    <ProgressBar ratio={ratio} />
-                    <Text style={[styles.remaining, remaining != null && remaining < 0 && { color: colors.danger }]}>
-                      {remaining != null && remaining >= 0
-                        ? `${formatINR(remaining)} left`
-                        : remaining != null
-                          ? `${formatINR(-remaining!)} over budget`
-                          : ''}
+                    <View style={styles.cardTop}>
+                      <Text style={isOverall ? styles.cardTitleLg : styles.cardTitle}>{row.label}</Text>
+                      <Text style={[styles.status, { color: statusColor(ratio) }]}>
+                        {remaining! >= 0
+                          ? `${formatINR(remaining!)} left`
+                          : `${formatINR(-remaining!)} over budget`}
+                      </Text>
+                    </View>
+                    <Text style={styles.amounts}>
+                      {formatINR(row.spent)} / {formatINR(row.budget)}
                     </Text>
+                    <ProgressBar ratio={ratio} />
                   </>
                 ) : (
-                  <Text style={styles.setHint}>Tap to set a budget</Text>
+                  <View style={styles.cardTop}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={isOverall ? styles.cardTitleLg : styles.cardTitle}>{row.label}</Text>
+                      <Text style={styles.amounts}>{formatINR(row.spent)} spent</Text>
+                    </View>
+                    <Text style={styles.setHint}>Tap to set a budget</Text>
+                  </View>
                 )}
               </Pressable>
             );
@@ -145,17 +156,10 @@ export function BudgetsView({ month, onMonthChange }: { month: string; onMonthCh
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 14,
-    marginBottom: 10,
-  },
-  cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  cardTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
-  cardAmounts: { fontSize: 13, fontWeight: '600' },
-  remaining: { fontSize: 12, color: colors.muted, marginTop: 6 },
-  setHint: { fontSize: 12, color: colors.primaryDark, fontWeight: '600' },
+  cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
+  cardTitle: { fontFamily: fonts.label, fontSize: 15, color: colors.text },
+  cardTitleLg: { fontFamily: fonts.title, fontSize: 17, lineHeight: 22, color: colors.text },
+  status: { fontFamily: fonts.label, fontSize: 11, flexShrink: 0 },
+  amounts: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText },
+  setHint: { fontFamily: fonts.label, fontSize: 11, color: colors.primaryText },
 });

@@ -1,7 +1,7 @@
 // Shared list states: loading spinner, error + retry, and friendly empty states.
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Nemo } from './Nemo';
-import { colors, radius } from '../lib/theme';
+import { colors, fonts, radius, space } from '../lib/theme';
 
 export function Loading({ label = 'Loading…' }: { label?: string }) {
   return (
@@ -45,15 +45,15 @@ export function EmptyState({
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
-  title: { fontSize: 18, fontWeight: '700', color: colors.text, marginTop: 16, textAlign: 'center' },
-  muted: { fontSize: 14, color: colors.muted, marginTop: 6, textAlign: 'center' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xl },
+  title: { fontFamily: fonts.headline, fontSize: 18, color: colors.text, marginTop: space.lg, textAlign: 'center' },
+  muted: { fontFamily: fonts.body, fontSize: 14, color: colors.mutedText, marginTop: space.xs + 2, textAlign: 'center' },
   retry: {
-    marginTop: 16,
+    marginTop: space.lg,
     backgroundColor: colors.primary,
     borderRadius: radius.pill,
-    paddingHorizontal: 24,
-    paddingVertical: 10,
+    paddingHorizontal: space.xl,
+    paddingVertical: space.md - 2,
   },
-  retryText: { color: '#fff', fontWeight: '700' },
+  retryText: { color: colors.onPrimary, fontFamily: fonts.label, fontSize: 15 },
 });

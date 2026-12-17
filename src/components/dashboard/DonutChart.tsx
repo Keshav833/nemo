@@ -1,5 +1,6 @@
 // Animated donut chart drawn with react-native-svg arc paths (no chart lib).
 // Each slice sweeps in with a staggered reanimated timing on mount.
+// Layout follows Stitch: donut on the left, compact legend rows on the right.
 import { useEffect, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
@@ -10,18 +11,18 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { colors } from '../../lib/theme';
+import { colors, fonts, space } from '../../lib/theme';
 import { formatINR } from '../../lib/money';
 import type { CategorySlice } from '../../lib/use-dashboard';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
-// ~10 colourblind-friendly-ish palette, cycled if there are more slices
-const PALETTE = ['#12B886', '#3B82F6', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#F97316', '#84CC16', '#6366F1', '#64748B'];
+// Stitch palette, cycled if there are more slices
+const PALETTE = ['#12B886', '#0B8F69', '#0F1B2D', '#D97707', '#E5484D', '#6C778D'];
 
-const SIZE = 190;
-const STROKE = 30;
+const SIZE = 128;
+const STROKE = 16;
 const R = (SIZE - STROKE) / 2;
 const C = 2 * Math.PI * R;
 const CX = SIZE / 2;
@@ -60,7 +61,7 @@ function DonutSegment({
 
   // Kick off the staggered sweep once on mount
   useEffect(() => {
-    progress.value = withDelay(index * 120, withTiming(1, { duration: 600, easing: Easing.out(Easing.cubic) }));
+    progress.value = withDelay(index * 90, withTiming(1, { duration: 550, easing: Easing.out(Easing.cubic) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -94,47 +95,52 @@ export function DonutChart({ slices, total, estimated }: { slices: CategorySlice
   const single = segments.length === 1 && total > 0;
 
   return (
-    <View style={styles.wrap}>
-      <View>
-        <Svg width={SIZE} height={SIZE}>
-          {/* Track ring */}
-          <Circle cx={CX} cy={CY} r={R} stroke={colors.border} strokeWidth={STROKE} fill="none" />
-          {single ? (
-            // A full-circle slice can't be an arc (start == end), use a ring instead
-            <DonutRingSegment index={0} color={segments[0].color} />
-          ) : (
-            segments.map((seg) => (
-              <DonutSegment key={seg.slice.category} index={seg.index} a1={seg.a1} sweep={seg.sweep} color={seg.color} />
-            ))
-          )}
-        </Svg>
-        {/* Center label */}
-        <View style={styles.center} pointerEvents="none">
-          <Text style={styles.centerAmount}>{formatINR(total)}</Text>
-          <Text style={styles.centerLabel}>{estimated ? 'est. monthly' : 'this month'}</Text>
+    <View>
+      <View style={styles.row}>
+        <View>
+          <Svg width={SIZE} height={SIZE}>
+            {/* Track ring */}
+            <Circle cx={CX} cy={CY} r={R} stroke={colors.subtle} strokeWidth={STROKE} fill="none" />
+            {single ? (
+              // A full-circle slice can't be an arc (start == end), use a ring instead
+              <DonutRingSegment index={0} color={segments[0].color} />
+            ) : (
+              segments.map((seg) => (
+                <DonutSegment key={seg.slice.category} index={seg.index} a1={seg.a1} sweep={seg.sweep} color={seg.color} />
+              ))
+            )}
+          </Svg>
+          {/* Center label */}
+          <View style={styles.center} pointerEvents="none">
+            <Text style={styles.centerLabel}>Total</Text>
+            <Text style={styles.centerAmount}>{formatINR(total)}</Text>
+          </View>
+        </View>
+
+        {/* Compact legend: dot + name ... ₹X · Y% */}
+        <View style={styles.legend}>
+          {chartSlices.map((s, i) => {
+            const pct = total > 0 ? Math.round((s.amount / total) * 100) : 0;
+            return (
+              <View key={s.category} style={styles.legendRow}>
+                <View style={styles.legendLeft}>
+                  <View style={[styles.dot, { backgroundColor: PALETTE[i % PALETTE.length] }]} />
+                  <Text style={styles.legendLabel} numberOfLines={1}>
+                    {s.label}
+                  </Text>
+                </View>
+                <Text style={styles.legendRight} numberOfLines={1}>
+                  {formatINR(s.amount)} · {pct}%
+                </Text>
+              </View>
+            );
+          })}
         </View>
       </View>
 
       {estimated ? (
         <Text style={styles.estimateNote}>Estimated from your setup — add real expenses to see actual spending.</Text>
       ) : null}
-
-      {/* Legend */}
-      <View style={{ marginTop: 12, alignSelf: 'stretch' }}>
-        {chartSlices.map((s, i) => {
-          const pct = total > 0 ? Math.round((s.amount / total) * 100) : 0;
-          return (
-            <View key={s.category} style={styles.legendRow}>
-              <View style={[styles.dot, { backgroundColor: PALETTE[i % PALETTE.length] }]} />
-              <Text style={styles.legendLabel} numberOfLines={1}>
-                {s.label}
-              </Text>
-              <Text style={styles.legendAmount}>{formatINR(s.amount)}</Text>
-              <Text style={styles.legendPct}>{pct}%</Text>
-            </View>
-          );
-        })}
-      </View>
     </View>
   );
 }
@@ -165,7 +171,7 @@ function DonutRingSegment({ index, color }: { index: number; color: string }) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   center: {
     position: 'absolute',
     top: 0,
@@ -175,12 +181,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  centerAmount: { fontSize: 20, fontWeight: '800', color: colors.text },
-  centerLabel: { fontSize: 11, color: colors.muted, marginTop: 2 },
-  estimateNote: { fontSize: 12, color: '#B45309', textAlign: 'center', marginTop: 10, paddingHorizontal: 8 },
-  legendRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5 },
-  dot: { width: 10, height: 10, borderRadius: 5, marginRight: 8 },
-  legendLabel: { flex: 1, fontSize: 13, color: colors.text },
-  legendAmount: { fontSize: 13, fontWeight: '600', color: colors.text, marginRight: 10 },
-  legendPct: { fontSize: 12, color: colors.muted, width: 38, textAlign: 'right' },
+  centerLabel: { fontFamily: fonts.label, fontSize: 11, color: colors.mutedText },
+  centerAmount: { fontFamily: fonts.title, fontSize: 15, color: colors.text, marginTop: 1 },
+  legend: { flex: 1, gap: space.xs },
+  legendRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.xs },
+  legendLeft: { flexDirection: 'row', alignItems: 'center', gap: space.xs, flexShrink: 1 },
+  dot: { width: 10, height: 10, borderRadius: 5 },
+  legendLabel: { fontFamily: fonts.body, fontSize: 13, color: colors.text, flexShrink: 1 },
+  legendRight: { fontFamily: fonts.label, fontSize: 11, color: colors.mutedText, flexShrink: 0 },
+  estimateNote: { fontFamily: fonts.body, fontSize: 12, color: colors.warningText, marginTop: space.md },
 });

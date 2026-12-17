@@ -1,17 +1,19 @@
-// Money tab: Expenses | Income | Budgets | Goals.
-// The selected month is shared by Expenses and Budgets.
+// Money tab: gradient header holds the section switcher + month navigator;
+// the body is a white rounded-top sheet with the four panels.
 // ?section=budgets|goals|expenses|income deep-links from the Home dashboard.
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 import { SegmentedControl } from '../../../components/SegmentedControl';
+import { MonthNav } from '../../../components/money/MonthNav';
+import { GradientBg } from '../../../components/Gradient';
 import { ExpensesView } from '../../../components/money/ExpensesView';
 import { IncomeView } from '../../../components/money/IncomeView';
 import { BudgetsView } from '../../../components/money/BudgetsView';
 import { GoalsView } from '../../../components/money/GoalsView';
 import { currentMonth } from '../../../lib/money';
-import { colors } from '../../../lib/theme';
+import { colors, radius, space } from '../../../lib/theme';
 
 type Section = 'expenses' | 'income' | 'budgets' | 'goals';
 const SECTIONS: Section[] = ['expenses', 'income', 'budgets', 'goals'];
@@ -28,26 +30,37 @@ export default function Money() {
     }
   }, [params.section]);
 
+  // Stitch shows the month navigator only on Expenses & Budgets
+  const showMonthNav = section === 'expenses' || section === 'budgets';
+
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <View style={styles.header}>
-        <SegmentedControl<Section>
-          options={[
-            { key: 'expenses', label: 'Expenses' },
-            { key: 'income', label: 'Income' },
-            { key: 'budgets', label: 'Budgets' },
-            { key: 'goals', label: 'Goals' },
-          ]}
-          value={section}
-          onChange={setSection}
-        />
+        <GradientBg glowPosition="top-right" />
+        <View style={styles.headerInner}>
+          <SegmentedControl<Section>
+            dark
+            options={[
+              { key: 'expenses', label: 'Expenses' },
+              { key: 'income', label: 'Income' },
+              { key: 'budgets', label: 'Budgets' },
+              { key: 'goals', label: 'Goals' },
+            ]}
+            value={section}
+            onChange={setSection}
+          />
+          {showMonthNav ? <MonthNav month={month} onChange={setMonth} /> : null}
+        </View>
       </View>
 
-      <View style={styles.body}>
-        {section === 'expenses' && <ExpensesView month={month} onMonthChange={setMonth} />}
-        {section === 'income' && <IncomeView />}
-        {section === 'budgets' && <BudgetsView month={month} onMonthChange={setMonth} />}
-        {section === 'goals' && <GoalsView />}
+      {/* Rounded-top sheet overlapping the gradient header */}
+      <View style={styles.sheet}>
+        <View style={{ flex: 1 }}>
+          {section === 'expenses' && <ExpensesView month={month} />}
+          {section === 'income' && <IncomeView />}
+          {section === 'budgets' && <BudgetsView month={month} />}
+          {section === 'goals' && <GoalsView />}
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -55,6 +68,20 @@ export default function Money() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  header: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 8 },
-  body: { flex: 1, paddingHorizontal: 16 },
+  header: { overflow: 'hidden' },
+  headerInner: {
+    paddingHorizontal: space.margin,
+    paddingTop: space.lg,
+    paddingBottom: space.xl,
+    gap: space.md,
+  },
+  sheet: {
+    flex: 1,
+    backgroundColor: colors.bg,
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
+    marginTop: -space.lg,
+    paddingHorizontal: space.margin,
+    paddingTop: space.lg,
+  },
 });

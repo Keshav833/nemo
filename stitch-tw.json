@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "data": {
+    "resource": "file",
+    "items": [
+      {
+        "id": "tailwind.config.js",
+        "path": "tailwind.config.js",
+        "name": "fileentries/tailwind.config.js",
+        "displayName": "tailwind.config.js",
+        "mimeType": "text/javascript",
+        "sizeBytes": 3518,
+        "etag": "\"8abac0b915a5a2a09b8fe8c1763def3851179ad6c8fa224c641cce542ab78375\"",
+        "createTime": "2026-12-17T07:14:35.062798Z",
+        "updateTime": "2026-12-17T07:15:55.462089Z",
+        "isDirectory": false,
+        "content": "/** @type {import('tailwindcss').Config} */\nglobalThis.tailwind = globalThis.tailwind || {};\nglobalThis.tailwind.config = {\n  darkMode: 'class',\n  theme: {\n    extend: {\n      colors: {\n        'surface': '#F6F8F7',\n        'on-surface': '#0F1B2D',\n        'surface-card': '#FFFFFF',\n        'on-surface-card': '#0F1B2D',\n        'surface-subtle': '#EDF2F0',\n        'on-surface-subtle': '#3C4A42',\n        'muted': '#6B7A90',\n        'border': '#E3E8E6',\n        'primary': '#12B886',\n        'on-primary': '#002115',\n        'primary-dark': '#0B8F69',\n        'primary-container': '#BDFFDE',\n        'on-primary-container': '#002115',\n        'primary-tint': '#E5F4EA',\n        'on-primary-tint': '#003826',\n        'danger': '#E5484D',\n        'on-danger': '#181818',\n        'danger-container': '#FFEDEB',\n        'on-danger-container': '#92011A',\n        'warning': '#D97707',\n        'on-warning': '#2A2A2A',\n        'warning-container': '#FFEDE3',\n        'on-warning-container': '#6E3900',\n        'danger-text': '#B5242F',\n        'warning-text': '#904D00',\n        'muted-text': '#5A697E',\n        'primary-text': '#006C4D',\n        'neutral-90': '#D7E3FC',\n        'neutral-80': '#BBC7DF',\n        'neutral-50': '#6C778D',\n      },\n      borderRadius: {\n        'sm': '8px',\n        'DEFAULT': '14px',\n        'md': '14px',\n        'lg': '22px',\n        'pill': '999px',\n        'full': '9999px',\n      },\n      spacing: {\n        'gutter-xs': '4px',\n        'gutter-sm': '8px',\n        'gutter-md': '12px',\n        'gutter-lg': '16px',\n        'gutter-xl': '24px',\n        'section': '20px',\n        'page-margin': '16px',\n      },\n      fontFamily: {\n        'display': ['\"Nunito\"', 'sans-serif'],\n        'headline': ['\"Nunito\"', 'sans-serif'],\n        'title': ['\"Nunito\"', 'sans-serif'],\n        'body': ['\"Commissioner\"', 'sans-serif'],\n        'label': ['\"Commissioner\"', 'sans-serif'],\n        'mono': ['\"Source Code Pro\"', 'monospace'],\n      },\n      fontSize: {\n        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],\n        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '800' }],\n        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],\n        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],\n        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],\n        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],\n        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],\n        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],\n        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],\n        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],\n      },\n      transitionDuration: {\n        'tap-feedback': '120ms',\n        'sheet-enter': '280ms',\n        'chart-sweep': '550ms',\n      },\n      transitionDelay: {\n        'tap-feedback': '0ms',\n        'sheet-enter': '0ms',\n        'chart-sweep': '0ms',\n      },\n      transitionTimingFunction: {\n        'tap-feedback': 'ease-out',\n        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',\n        'chart-sweep': 'cubic-bezier(0.16, 1, 0.3, 1)',\n      },\n    },\n  },\n};\nif (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;\n"
+      }
+    ],
+    "returnedCount": 1
+  }
+}

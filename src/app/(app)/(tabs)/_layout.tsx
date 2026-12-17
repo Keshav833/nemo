@@ -1,19 +1,84 @@
 // Bottom tab bar for signed-in users: Home, Money, Nemo (chat), Settings.
+// Custom floating pill bar (Stitch style): white rounded bar, dark active tab.
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { colors } from '../../../lib/theme';
+import { colors, fonts, radius, space } from '../../../lib/theme';
+
+// Structural type for the props expo-router passes to a custom tabBar
+// ({ state, descriptors, emitter, navigateToTab, insets }).
+interface PillTabBarProps {
+  state: {
+    index: number;
+    routes: { key: string; name: string; params?: object }[];
+  };
+  descriptors: Record<
+    string,
+    {
+      options: {
+        title?: string;
+        tabBarAccessibilityLabel?: string;
+        tabBarIcon?: (props: { focused: boolean; color: string; size: number }) => React.ReactNode;
+      };
+    }
+  >;
+  emitter: {
+    emit: (event: { type: 'tabPress'; target: string; canPreventDefault: true }) => { defaultPrevented: boolean };
+  };
+  navigateToTab: (routeKey: string) => void;
+  insets: { bottom: number };
+}
+
+function PillTabBar({ state, descriptors, emitter, navigateToTab, insets }: PillTabBarProps) {
+  return (
+    <View style={[styles.bar, { bottom: Math.max(insets.bottom, 12) + 4 }]}>
+      {state.routes.map((route, index) => {
+        const { options } = descriptors[route.key];
+        const focused = state.index === index;
+        const label =
+          typeof options.title === 'string' ? options.title : route.name;
+
+        const onPress = () => {
+          const event = emitter.emit({
+            type: 'tabPress',
+            target: route.key,
+            canPreventDefault: true,
+          });
+          if (!focused && !event.defaultPrevented) {
+            navigateToTab(route.key);
+          }
+        };
+
+        return (
+          <Pressable
+            key={route.key}
+            accessibilityRole="button"
+            accessibilityState={focused ? { selected: true } : {}}
+            accessibilityLabel={options.tabBarAccessibilityLabel}
+            onPress={onPress}
+            style={[styles.item, focused && styles.itemActive]}
+          >
+            {options.tabBarIcon?.({
+              focused,
+              color: focused ? colors.card : colors.muted,
+              size: 21,
+            })}
+            <Text style={[styles.label, focused && styles.labelActive]} numberOfLines={1}>
+              {label}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
 
 export default function TabsLayout() {
   return (
     <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border },
-      }}
-      // Haptic tick every time a tab is pressed
+      tabBar={(props) => <PillTabBar {...props} />}
+      screenOptions={{ headerShown: false }}
       screenListeners={{
         tabPress: () => Haptics.selectionAsync(),
       }}
@@ -49,3 +114,35 @@ export default function TabsLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  bar: {
+    position: 'absolute',
+    left: space.margin,
+    right: space.margin,
+    height: 62,
+    borderRadius: radius.pill,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: space.xs,
+    elevation: 12,
+    shadowColor: '#0F1B2D',
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
+  },
+  item: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.pill,
+    paddingVertical: 6,
+    gap: 2,
+  },
+  itemActive: { backgroundColor: colors.text },
+  label: { fontFamily: fonts.label, fontSize: 11, letterSpacing: 0.2, color: colors.muted },
+  labelActive: { color: colors.card },
+});

@@ -1,17 +1,16 @@
-// Expenses segment: month navigator, category filter chips, date-grouped list,
-// add/edit sheet, long-press delete with confirmation.
+// Expenses segment: category filter chips, date-grouped card list with
+// per-row delete, add/edit sheet, long-press delete with confirmation.
+// The month navigator lives in the screen's gradient header.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { EmptyState, ErrorState, Loading } from '../feedback';
-import { Chip, ChipRow } from '../form';
-import { MonthNav } from './MonthNav';
 import { ConfirmDelete } from './ConfirmDelete';
 import { ExpenseForm } from './ExpenseForm';
 import { EXPENSE_CATEGORIES, CATEGORY_LABELS } from '../../lib/categories';
 import { formatDate, formatINR } from '../../lib/money';
-import { colors, radius } from '../../lib/theme';
+import { colors, fonts, radius, space } from '../../lib/theme';
 import {
   deleteExpense,
   listExpenses,
@@ -20,7 +19,21 @@ import {
 
 type SheetState = { mode: 'create' } | { mode: 'edit'; tx: Transaction } | null;
 
-export function ExpensesView({ month, onMonthChange }: { month: string; onMonthChange: (m: string) => void }) {
+function FilterChip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      style={[styles.chip, selected && styles.chipActive]}
+      onPress={() => {
+        Haptics.selectionAsync();
+        onPress();
+      }}
+    >
+      <Text style={[styles.chipText, selected && styles.chipTextActive]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function ExpensesView({ month }: { month: string }) {
   const [expenses, setExpenses] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -76,16 +89,14 @@ export function ExpensesView({ month, onMonthChange }: { month: string; onMonthC
 
   return (
     <View style={{ flex: 1 }}>
-      <MonthNav month={month} onChange={onMonthChange} />
-
       {/* Category filter chips */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, marginBottom: 10 }}>
-        <ChipRow>
-          <Chip label="All" selected={categoryFilter === null} onPress={() => setCategoryFilter(null)} />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, marginBottom: space.md }}>
+        <View style={styles.chipRow}>
+          <FilterChip label="All" selected={categoryFilter === null} onPress={() => setCategoryFilter(null)} />
           {EXPENSE_CATEGORIES.map((c) => (
-            <Chip key={c} label={CATEGORY_LABELS[c]} selected={categoryFilter === c} onPress={() => setCategoryFilter(c)} />
+            <FilterChip key={c} label={CATEGORY_LABELS[c]} selected={categoryFilter === c} onPress={() => setCategoryFilter(c)} />
           ))}
-        </ChipRow>
+        </View>
       </ScrollView>
 
       {loading ? (
@@ -98,30 +109,42 @@ export function ExpensesView({ month, onMonthChange }: { month: string; onMonthC
           subtitle={categoryFilter ? 'Try a different category or month.' : 'Tap + to add your first expense.'}
         />
       ) : (
-        <ScrollView contentContainerStyle={{ paddingBottom: 90 }}>
-          <Text style={styles.total}>
-            {formatINR(total)} <Text style={styles.totalLabel}>this month</Text>
-          </Text>
+        <ScrollView contentContainerStyle={{ paddingBottom: 96, gap: space.md }}>
+          <View style={styles.totalRow}>
+            <Text style={styles.total}>{formatINR(total)}</Text>
+            <Text style={styles.totalHint}>this month</Text>
+          </View>
           {groups.map((group) => (
-            <View key={group.date} style={{ marginBottom: 8 }}>
+            <View key={group.date} style={{ gap: space.xs }}>
               <Text style={styles.dateHeader}>{formatDate(group.date)}</Text>
-              {group.data.map((tx) => (
-                <Pressable
-                  key={tx.id}
-                  style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}
-                  onPress={() => setSheet({ mode: 'edit', tx })}
-                  onLongPress={() => setDeleteTarget(tx)}
-                  delayLongPress={350}
-                >
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.rowTitle} numberOfLines={1}>
-                      {tx.description?.trim() || CATEGORY_LABELS[tx.category ?? ''] || 'Expense'}
-                    </Text>
-                    <Text style={styles.rowSub}>{CATEGORY_LABELS[tx.category ?? ''] ?? tx.category}</Text>
+              <View style={styles.card}>
+                {group.data.map((tx, i) => (
+                  <View key={tx.id} style={[styles.rowWrap, i > 0 && styles.rowBorder]}>
+                    <Pressable
+                      style={({ pressed }) => [styles.row, pressed && { opacity: 0.6 }]}
+                      onPress={() => setSheet({ mode: 'edit', tx })}
+                      onLongPress={() => setDeleteTarget(tx)}
+                      delayLongPress={350}
+                    >
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.rowTitle} numberOfLines={1}>
+                          {tx.description?.trim() || CATEGORY_LABELS[tx.category ?? ''] || 'Expense'}
+                        </Text>
+                        <Text style={styles.rowSub}>{CATEGORY_LABELS[tx.category ?? ''] ?? tx.category}</Text>
+                      </View>
+                      <Text style={styles.rowAmount}>-{formatINR(Number(tx.amount))}</Text>
+                    </Pressable>
+                    <Pressable
+                      style={styles.deleteBtn}
+                      onPress={() => setDeleteTarget(tx)}
+                      hitSlop={6}
+                      accessibilityLabel="Delete expense"
+                    >
+                      <Ionicons name="trash-outline" size={17} color={colors.muted} />
+                    </Pressable>
                   </View>
-                  <Text style={styles.rowAmount}>-{formatINR(Number(tx.amount))}</Text>
-                </Pressable>
-              ))}
+                ))}
+              </View>
             </View>
           ))}
         </ScrollView>
@@ -135,7 +158,7 @@ export function ExpensesView({ month, onMonthChange }: { month: string; onMonthC
           setSheet({ mode: 'create' });
         }}
       >
-        <Ionicons name="add" size={28} color="#fff" />
+        <Ionicons name="add" size={26} color={colors.onPrimary} />
       </Pressable>
 
       <ExpenseForm
@@ -151,39 +174,65 @@ export function ExpensesView({ month, onMonthChange }: { month: string; onMonthC
         message={deleteTarget ? `${formatINR(Number(deleteTarget.amount))} — ${deleteTarget.description || 'no description'}` : ''}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={confirmDelete}
+        busy={deleting}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  total: { fontSize: 22, fontWeight: '800', color: colors.text, marginBottom: 12 },
-  totalLabel: { fontSize: 13, fontWeight: '600', color: colors.muted },
-  dateHeader: { fontSize: 12, fontWeight: '700', color: colors.muted, textTransform: 'uppercase', marginBottom: 6, marginTop: 4 },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.card,
-    borderRadius: radius.md,
+  chipRow: { flexDirection: 'row', gap: space.sm },
+  chip: {
+    borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.border,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom: 8,
+    backgroundColor: colors.card,
+    paddingHorizontal: space.md,
+    paddingVertical: space.xs + 2,
   },
-  rowTitle: { fontSize: 15, fontWeight: '600', color: colors.text },
-  rowSub: { fontSize: 12, color: colors.muted, marginTop: 2 },
-  rowAmount: { fontSize: 15, fontWeight: '700', color: colors.text },
+  chipActive: { backgroundColor: colors.text, borderColor: colors.text },
+  chipText: { fontFamily: fonts.label, fontSize: 12, color: colors.text },
+  chipTextActive: { color: colors.card },
+  totalRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm },
+  total: { fontFamily: fonts.headline, fontSize: 20, lineHeight: 26, color: colors.text },
+  totalHint: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText },
+  dateHeader: { fontFamily: fonts.label, fontSize: 12, color: colors.mutedText, paddingHorizontal: space.xs },
+  card: {
+    backgroundColor: colors.card,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    overflow: 'hidden',
+  },
+  rowWrap: { flexDirection: 'row', alignItems: 'center' },
+  rowBorder: { borderTopWidth: 1, borderTopColor: colors.border },
+  row: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.lg,
+  },
+  rowTitle: { fontFamily: fonts.label, fontSize: 15, color: colors.text },
+  rowSub: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText, marginTop: 2 },
+  rowAmount: { fontFamily: fonts.label, fontSize: 15, color: colors.text },
+  deleteBtn: { paddingHorizontal: space.md, paddingVertical: space.lg },
   fab: {
     position: 'absolute',
-    right: 20,
-    bottom: 20,
+    right: space.margin,
+    bottom: 84,
     width: 56,
     height: 56,
     borderRadius: 28,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 4,
+    elevation: 6,
+    shadowColor: '#0F1B2D',
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
   },
 });

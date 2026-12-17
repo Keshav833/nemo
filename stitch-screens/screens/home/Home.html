@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Nemo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes donutSweep {
+      from { stroke-dashoffset: 251.2; }
+    }
+    .donut-slice {
+      animation: donutSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    @keyframes barGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .bar-fill {
+      transform-origin: left center;
+      animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-md mx-auto px-page-margin pt-gutter-md pb-32 flex flex-col gap-section">
+    <!-- Atmospheric Hero Card (Reference-inspired deep navy -> teal blend) -->
+    <section aria-labelledby="summary-heading" class="relative overflow-hidden rounded-lg bg-gradient-to-b from-on-surface via-on-primary-tint to-primary-text text-surface-card p-gutter-lg shadow-lg flex flex-col gap-gutter-lg">
+      <!-- Subtle radial teal highlight -->
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-16 -right-12 w-56 h-56 rounded-full bg-primary/30 blur-2xl"></div>
+
+      <!-- 4a. Greeting header -->
+      <header class="relative flex items-center gap-gutter-md">
+        <div class="w-[68px] h-[68px] shrink-0 rounded-full bg-surface-card/10 border border-surface-card/15 p-gutter-xs flex items-center justify-center" aria-label="Nemo feeling happy">
+          <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M148 104 C172 82, 184 86, 178 106 C184 126, 172 130, 148 110 Z" fill="#0B8F69" />
+            <path d="M84 54 C92 32, 118 34, 122 56 Z" fill="#0B8F69" />
+            <ellipse cx="100" cy="106" rx="58" ry="50" fill="#12B886" />
+            <ellipse cx="96" cy="124" rx="38" ry="24" fill="#BDFFDE" opacity="0.55" />
+            <path d="M48 104 C22 92, 18 112, 34 122 C44 128, 52 118, 52 110 Z" fill="#0B8F69" />
+            <circle cx="78" cy="96" r="9" fill="#FFFFFF" />
+            <circle cx="80" cy="96" r="5" fill="#0F1B2D" />
+            <circle cx="114" cy="96" r="9" fill="#FFFFFF" />
+            <circle cx="116" cy="96" r="5" fill="#0F1B2D" />
+            <path d="M86 112 Q96 122 106 112" stroke="#0F1B2D" stroke-width="4" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-surface-card" data-design-text-token="headline-lg">Hi, Aarav!</h1>
+          <p class="font-body text-body-sm text-primary-container text-pretty" data-design-text-token="body-sm">
+            You've spent 62% of your budget, nicely on track.
+          </p>
+        </div>
+      </header>
+
+      <!-- Hero Balance Focal Point -->
+      <div class="relative flex flex-col items-center text-center gap-gutter-xs py-gutter-xs">
+        <span id="summary-heading" class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Available · December 2026</span>
+        <p class="font-display text-display-lg-mobile text-surface-card tabular-nums count-up" data-target="83760" data-design-text-token="display-lg-mobile">₹83,760</p>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-pill bg-surface-card/15 border border-surface-card/15 font-label text-label-sm text-surface-card" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+          62% budget used · On track
+        </span>
+      </div>
+
+      <!-- 4b. Stacked frosted glass 2x2 Month summary -->
+      <div class="relative grid grid-cols-2 gap-gutter-sm">
+        <!-- Income -->
+        <article class="rounded-md bg-surface-card/10 border border-surface-card/15 p-gutter-md flex flex-col justify-between gap-gutter-xs min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Income</span>
+            <button type="button" data-source-title="Income · Estimated" data-source-body="Normalised monthly total from your active income sources (Software Salary + Freelance)." class="source-pill inline-flex items-center px-gutter-sm py-0.5 rounded-pill bg-on-surface/55 text-surface-card font-label text-label-sm hover:bg-on-surface/75">
+              <span data-design-text-token="label-sm">Estimated</span>
+            </button>
+          </div>
+          <p class="font-headline text-headline-md text-surface-card tabular-nums count-up" data-target="115000" data-design-text-token="headline-md">₹1,15,000</p>
+        </article>
+
+        <!-- Spent -->
+        <article class="rounded-md bg-surface-card/10 border border-surface-card/15 p-gutter-md flex flex-col justify-between gap-gutter-xs min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Spent</span>
+            <button type="button" data-source-title="Spent · Actual" data-source-body="Sum of all confirmed expense transactions recorded in December 2026." class="source-pill inline-flex items-center px-gutter-sm py-0.5 rounded-pill bg-on-surface/55 text-surface-card font-label text-label-sm hover:bg-on-surface/75">
+              <span data-design-text-token="label-sm">Actual</span>
+            </button>
+          </div>
+          <p class="font-headline text-headline-md text-surface-card tabular-nums count-up" data-target="31240" data-design-text-token="headline-md">₹31,240</p>
+        </article>
+
+        <!-- Available -->
+        <article class="rounded-md bg-surface-card/10 border border-surface-card/15 p-gutter-md flex flex-col justify-between gap-gutter-xs min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Available</span>
+            <button type="button" data-source-title="Available · Calculated" data-source-body="Estimated monthly income (₹1,15,000) minus actual spending (₹31,240)." class="source-pill inline-flex items-center px-gutter-sm py-0.5 rounded-pill bg-on-surface/55 text-surface-card font-label text-label-sm hover:bg-on-surface/75">
+              <span data-design-text-token="label-sm">Calculated</span>
+            </button>
+          </div>
+          <p class="font-headline text-headline-md text-primary-container tabular-nums count-up" data-target="83760" data-design-text-token="headline-md">₹83,760</p>
+        </article>
+
+        <!-- Savings -->
+        <article class="rounded-md bg-surface-card/10 border border-surface-card/15 p-gutter-md flex flex-col justify-between gap-gutter-xs min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Savings</span>
+            <button type="button" data-source-title="Savings · Actual" data-source-body="Total savings balance across your linked profile goals and reserves." class="source-pill inline-flex items-center px-gutter-sm py-0.5 rounded-pill bg-on-surface/55 text-surface-card font-label text-label-sm hover:bg-on-surface/75">
+              <span data-design-text-token="label-sm">Actual</span>
+            </button>
+          </div>
+          <p class="font-headline text-headline-md text-surface-card tabular-nums count-up" data-target="425000" data-design-text-token="headline-md">₹4,25,000</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4c. Spending breakdown (animated SVG donut chart) -->
+    <section aria-labelledby="spending-heading">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between">
+          <h2 id="spending-heading" class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Spending breakdown</h2>
+          <span class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">This month</span>
+        </header>
+
+        <div class="flex items-center gap-gutter-lg">
+          <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#EDF2F0" stroke-width="14" />
+              <circle class="donut-slice" cx="50" cy="50" r="40" fill="none" stroke="#12B886" stroke-width="14" stroke-dasharray="113 251.2" stroke-dashoffset="0" />
+              <circle class="donut-slice" style="animation-delay: 80ms" cx="50" cy="50" r="40" fill="none" stroke="#0B8F69" stroke-width="14" stroke-dasharray="50.2 251.2" stroke-dashoffset="-113" />
+              <circle class="donut-slice" style="animation-delay: 140ms" cx="50" cy="50" r="40" fill="none" stroke="#535F74" stroke-width="14" stroke-dasharray="27.6 251.2" stroke-dashoffset="-163.2" />
+              <circle class="donut-slice" style="animation-delay: 200ms" cx="50" cy="50" r="40" fill="none" stroke="#D97707" stroke-width="14" stroke-dasharray="22.6 251.2" stroke-dashoffset="-190.8" />
+              <circle class="donut-slice" style="animation-delay: 260ms" cx="50" cy="50" r="40" fill="none" stroke="#E5484D" stroke-width="14" stroke-dasharray="17.6 251.2" stroke-dashoffset="-213.4" />
+              <circle class="donut-slice" style="animation-delay: 320ms" cx="50" cy="50" r="40" fill="none" stroke="#8591A8" stroke-width="14" stroke-dasharray="20.2 251.2" stroke-dashoffset="-231.0" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Total</span>
+              <span class="font-title text-title-md text-on-surface-card tabular-nums" data-design-text-token="title-md">₹31,240</span>
+            </div>
+          </div>
+
+          <ul class="flex-1 flex flex-col gap-gutter-xs">
+            <li class="flex items-center justify-between gap-gutter-xs">
+              <span class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>Housing
+              </span>
+              <span class="font-label text-label-sm text-muted-text tabular-nums shrink-0" data-design-text-token="label-sm">₹14,000 · 45%</span>
+            </li>
+            <li class="flex items-center justify-between gap-gutter-xs">
+              <span class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary-dark shrink-0"></span>Groceries
+              </span>
+              <span class="font-label text-label-sm text-muted-text tabular-nums shrink-0" data-design-text-token="label-sm">₹6,240 · 20%</span>
+            </li>
+            <li class="flex items-center justify-between gap-gutter-xs">
+              <span class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-on-surface shrink-0"></span>Transport
+              </span>
+              <span class="font-label text-label-sm text-muted-text tabular-nums shrink-0" data-design-text-token="label-sm">₹3,400 · 11%</span>
+            </li>
+            <li class="flex items-center justify-between gap-gutter-xs">
+              <span class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0"></span>Utilities
+              </span>
+              <span class="font-label text-label-sm text-muted-text tabular-nums shrink-0" data-design-text-token="label-sm">₹2,800 · 9%</span>
+            </li>
+            <li class="flex items-center justify-between gap-gutter-xs">
+              <span class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-danger shrink-0"></span>Subscriptions
+              </span>
+              <span class="font-label text-label-sm text-muted-text tabular-nums shrink-0" data-design-text-token="label-sm">₹2,100 · 7%</span>
+            </li>
+            <li class="flex items-center justify-between gap-gutter-xs">
+              <span class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-neutral-50 shrink-0"></span>Others
+              </span>
+              <span class="font-label text-label-sm text-muted-text tabular-nums shrink-0" data-design-text-token="label-sm">₹2,700 · 8%</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4d. Budget section -->
+    <section aria-labelledby="budget-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="budget-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Budget</h2>
+        <a href="../money/Money.html?section=budgets" class="font-label text-label-lg text-primary-text hover:underline" data-design-text-token="label-lg">Manage</a>
+      </div>
+
+      <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Overall</span>
+          <span class="font-label text-label-sm text-primary-text tabular-nums" data-design-text-token="label-sm">₹18,760 left</span>
+        </div>
+        <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">₹31,240 / ₹50,000</p>
+        <div class="w-full h-2.5 rounded-pill bg-surface-subtle overflow-hidden">
+          <div class="bar-fill h-full w-[62%] rounded-pill bg-primary"></div>
+        </div>
+      </article>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Subscriptions</span>
+            <span class="font-label text-label-sm text-danger-text tabular-nums" data-design-text-token="label-sm">₹100 over budget</span>
+          </div>
+          <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">₹2,100 / ₹2,000</p>
+          <div class="w-full h-2 rounded-pill bg-surface-subtle overflow-hidden mt-gutter-xs">
+            <div class="bar-fill h-full w-full rounded-pill bg-danger"></div>
+          </div>
+        </article>
+
+        <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Groceries</span>
+            <span class="font-label text-label-sm text-warning-text tabular-nums" data-design-text-token="label-sm">₹1,260 left</span>
+          </div>
+          <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">₹6,240 / ₹7,500</p>
+          <div class="w-full h-2 rounded-pill bg-surface-subtle overflow-hidden mt-gutter-xs">
+            <div class="bar-fill h-full w-[83%] rounded-pill bg-warning"></div>
+          </div>
+        </article>
+
+        <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Transport</span>
+            <span class="font-label text-label-sm text-primary-text tabular-nums" data-design-text-token="label-sm">₹1,600 left</span>
+          </div>
+          <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">₹3,400 / ₹5,000</p>
+          <div class="w-full h-2 rounded-pill bg-surface-subtle overflow-hidden mt-gutter-xs">
+            <div class="bar-fill h-full w-[68%] rounded-pill bg-primary"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4e. Savings goals -->
+    <section aria-labelledby="goals-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="goals-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Savings goals</h2>
+        <a href="../money/Money.html?section=goals" class="font-label text-label-lg text-primary-text hover:underline" data-design-text-token="label-lg">See all</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">
+              Goa Trip Fund
+              <span class="material-symbols-outlined text-warning-text text-[18px]" style="font-variation-settings: 'FILL' 1;" aria-label="Goal achieved">emoji_events</span>
+            </span>
+            <span class="font-label text-label-sm text-primary-text tabular-nums" data-design-text-token="label-sm">100%</span>
+          </div>
+          <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">₹35,000 / ₹35,000</p>
+          <div class="w-full h-2 rounded-pill bg-surface-subtle overflow-hidden mt-gutter-xs">
+            <div class="bar-fill h-full w-full rounded-pill bg-primary"></div>
+          </div>
+        </article>
+
+        <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Emergency Fund</span>
+            <span class="font-label text-label-sm text-muted-text tabular-nums" data-design-text-token="label-sm">73%</span>
+          </div>
+          <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">₹1,45,000 / ₹2,00,000</p>
+          <div class="w-full h-2 rounded-pill bg-surface-subtle overflow-hidden mt-gutter-xs">
+            <div class="bar-fill h-full w-[73%] rounded-pill bg-primary"></div>
+          </div>
+        </article>
+
+        <article class="bg-surface-card text-on-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">New Laptop</span>
+            <span class="font-label text-label-sm text-muted-text tabular-nums" data-design-text-token="label-sm">60%</span>
+          </div>
+          <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">₹48,000 / ₹80,000</p>
+          <div class="w-full h-2 rounded-pill bg-surface-subtle overflow-hidden mt-gutter-xs">
+            <div class="bar-fill h-full w-[60%] rounded-pill bg-primary"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4f. Recent transactions -->
+    <section aria-labelledby="recent-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="recent-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent</h2>
+        <a href="../money/Money.html?section=expenses" class="font-label text-label-lg text-primary-text hover:underline" data-design-text-token="label-lg">See all</a>
+      </div>
+
+      <div class="bg-surface-card rounded-lg border border-border shadow-sm divide-y divide-border">
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-pill bg-primary-tint text-on-primary-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_basket</span>
+            </span>
+            <div>
+              <p class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">BigBasket Weekly</p>
+              <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Today · Groceries</p>
+            </div>
+          </div>
+          <span class="font-label text-label-lg text-on-surface-card tabular-nums" data-design-text-token="label-lg">-₹2,140</span>
+        </div>
+
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-pill bg-surface-subtle text-on-surface-subtle flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_car</span>
+            </span>
+            <div>
+              <p class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Uber Airport</p>
+              <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Yesterday · Transport</p>
+            </div>
+          </div>
+          <span class="font-label text-label-lg text-on-surface-card tabular-nums" data-design-text-token="label-lg">-₹680</span>
+        </div>
+
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-pill bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            </span>
+            <div>
+              <p class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Software Salary</p>
+              <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">15 Dec · Income</p>
+            </div>
+          </div>
+          <span class="font-label text-label-lg text-primary-text tabular-nums" data-design-text-token="label-lg">+₹95,000</span>
+        </div>
+
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-pill bg-danger-container text-on-danger-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">subscriptions</span>
+            </span>
+            <div>
+              <p class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Netflix &amp; Spotify</p>
+              <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">12 Dec · Subscriptions</p>
+            </div>
+          </div>
+          <span class="font-label text-label-lg text-on-surface-card tabular-nums" data-design-text-token="label-lg">-₹768</span>
+        </div>
+
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-pill bg-surface-subtle text-on-surface-subtle flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <div>
+              <p class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">BESCOM Electricity</p>
+              <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">10 Dec · Utilities</p>
+            </div>
+          </div>
+          <span class="font-label text-label-lg text-on-surface-card tabular-nums" data-design-text-token="label-lg">-₹1,850</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4g. Insights -->
+    <section aria-labelledby="insights-heading" class="flex flex-col gap-gutter-md">
+      <h2 id="insights-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Insights</h2>
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-warning-container text-on-warning-container rounded-lg border border-border p-gutter-lg flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-warning-text text-[22px] shrink-0 mt-0.5" aria-hidden="true">lightbulb</span>
+          <div>
+            <h3 class="font-label text-label-lg text-on-warning-container" data-design-text-token="label-lg">Subscriptions is over budget</h3>
+            <p class="font-body text-body-sm text-on-warning-container mt-gutter-xs" data-design-text-token="body-sm">₹100 over your ₹2,000 monthly limit.</p>
+          </div>
+        </article>
+
+        <article class="bg-warning-container text-on-warning-container rounded-lg border border-border p-gutter-lg flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-warning-text text-[22px] shrink-0 mt-0.5" aria-hidden="true">lightbulb</span>
+          <div>
+            <h3 class="font-label text-label-lg text-on-warning-container" data-design-text-token="label-lg">Housing is your biggest expense</h3>
+            <p class="font-body text-body-sm text-on-warning-container mt-gutter-xs" data-design-text-token="body-sm">₹14,000 this month (45% of total spending).</p>
+          </div>
+        </article>
+
+        <article class="bg-warning-container text-on-warning-container rounded-lg border border-border p-gutter-lg flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-warning-text text-[22px] shrink-0 mt-0.5" aria-hidden="true">lightbulb</span>
+          <div>
+            <h3 class="font-label text-label-lg text-on-warning-container" data-design-text-token="label-lg">3 subscriptions this month</h3>
+            <p class="font-body text-body-sm text-on-warning-container mt-gutter-xs" data-design-text-token="body-sm">Total ₹2,100 across recurring plans.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4h. Floating "Ask Nemo" pill button -->
+  <div class="fixed bottom-24 left-0 right-0 max-w-md mx-auto px-page-margin pointer-events-none z-20 flex justify-end">
+    <a
+      href="../nemo/Nemo.html"
+      data-component-id="button-with-icon"
+      data-component-type="button"
+      data-component-variant="with-icon"
+      class="pointer-events-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-pill bg-primary text-on-primary shadow-lg font-label text-label-lg hover:bg-primary-dark hover:text-surface-card active:scale-95 transition-transform duration-tap-feedback ease-tap-feedback"
+    >
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble</span>
+      <span data-design-text-token="label-lg">Ask Nemo</span>
+    </a>
+  </div>
+
+  <!-- Source explanation modal -->
+  <dialog id="source-dialog" class="w-full max-w-sm rounded-lg bg-surface-card text-on-surface-card p-gutter-xl shadow-xl border border-border backdrop:bg-on-surface/40">
+    <h3 id="source-title" class="font-headline text-headline-md text-on-surface-card mb-gutter-xs" data-design-text-token="headline-md">Source</h3>
+    <p id="source-body" class="font-body text-body-md text-muted-text mb-gutter-lg" data-design-text-token="body-md"></p>
+    <div class="flex justify-end">
+      <button type="button" id="source-close" class="px-gutter-xl py-gutter-sm rounded-pill bg-primary text-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Got it</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 8. Floating pill bottom tab bar (reference-inspired) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-3 left-0 right-0 z-30 max-w-md mx-auto px-page-margin pointer-events-none">
+    <div class="pointer-events-auto grid grid-cols-4 items-center rounded-pill bg-surface-card border border-border shadow-xl p-gutter-xs">
+      <a href="../home/Home.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-gutter-xs rounded-pill bg-on-surface text-surface-card">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../money/Money.html" class="flex flex-col items-center gap-0.5 py-gutter-xs rounded-pill text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Money</span>
+      </a>
+      <a href="../nemo/Nemo.html" class="flex flex-col items-center gap-0.5 py-gutter-xs rounded-pill text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">set_meal</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Nemo</span>
+      </a>
+      <a href="../settings/Settings.html" class="flex flex-col items-center gap-0.5 py-gutter-xs rounded-pill text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const dialog = document.getElementById('source-dialog');
+    const sTitle = document.getElementById('source-title');
+    const sBody = document.getElementById('source-body');
+    document.querySelectorAll('.source-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sTitle.textContent = btn.dataset.sourceTitle;
+        sBody.textContent = btn.dataset.sourceBody;
+        dialog.showModal();
+      });
+    });
+    document.getElementById('source-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    function formatINR(n) {
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
+    document.querySelectorAll('.count-up').forEach((el) => {
+      const target = Number(el.dataset.target);
+      const start = performance.now();
+      const duration = 550;
+      function step(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = formatINR(target * eased);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  </script>
+</body>
+</html>

@@ -11,8 +11,17 @@ import { GoalForm } from './GoalForm';
 import { AddMoneySheet } from './AddMoneySheet';
 import { Nemo } from '../Nemo';
 import { formatINR } from '../../lib/money';
-import { colors, radius } from '../../lib/theme';
+import { colors, fonts, radius, space } from '../../lib/theme';
 import { deleteGoal, listGoals, type SavingsGoal } from '../../lib/data/goals';
+
+const CARD = {
+  backgroundColor: colors.card,
+  borderRadius: radius.lg,
+  borderWidth: 1,
+  borderColor: colors.border,
+  padding: space.lg,
+  gap: space.md,
+} as const;
 
 export function GoalsView() {
   const [goals, setGoals] = useState<SavingsGoal[]>([]);
@@ -79,16 +88,16 @@ export function GoalsView() {
           </Pressable>
         </EmptyState>
       ) : (
-        <ScrollView contentContainerStyle={{ paddingBottom: 90 }}>
+        <ScrollView contentContainerStyle={{ paddingBottom: 96, gap: space.md }}>
           {goals.map((goal) => {
             const target = Number(goal.target_amount);
             const saved = Number(goal.saved_amount);
-            const ratio = target > 0 ? saved / target : 0;
+            const pct = target > 0 ? Math.round((saved / target) * 100) : 0;
             const achieved = !!goal.achieved_at || saved >= target;
             return (
-              <View key={goal.id} style={[styles.card, achieved && { borderColor: colors.primary }]}>
+              <View key={goal.id} style={CARD}>
                 <View style={styles.cardTop}>
-                  <View style={{ flex: 1 }}>
+                  <View style={{ flex: 1, gap: 2 }}>
                     <Text style={styles.cardTitle}>{goal.title}</Text>
                     {goal.target_date ? (
                       <Text style={styles.cardSub}>Target: {goal.target_date}</Text>
@@ -96,38 +105,36 @@ export function GoalsView() {
                   </View>
                   {achieved ? (
                     <View style={styles.achievedBadge}>
-                      <Ionicons name="trophy" size={12} color="#fff" />
+                      <Ionicons name="trophy" size={13} color={colors.primaryTintText} />
                       <Text style={styles.achievedText}>Done</Text>
                     </View>
-                  ) : null}
+                  ) : (
+                    <Text style={styles.pct}>{pct}%</Text>
+                  )}
                 </View>
 
-                <Text style={styles.amounts}>
-                  <Text style={{ color: colors.text }}>{formatINR(saved)}</Text>
-                  <Text style={{ color: colors.muted }}> / {formatINR(target)}</Text>
-                </Text>
-                <ProgressBar ratio={ratio} />
+                <View style={{ gap: space.xs }}>
+                  <Text style={styles.amounts}>
+                    {formatINR(saved)} / {formatINR(target)}
+                  </Text>
+                  <ProgressBar ratio={target > 0 ? saved / target : 0} height={8} />
+                </View>
 
                 {!achieved ? (
-                  <View style={styles.actions}>
-                    <Pressable style={styles.actionBtn} onPress={() => setAddMoneyGoal(goal)}>
-                      <Ionicons name="add-circle-outline" size={16} color={colors.primaryDark} />
-                      <Text style={styles.actionText}>Add money</Text>
+                  <View style={styles.footer}>
+                    <Pressable style={styles.addMoneyBtn} onPress={() => setAddMoneyGoal(goal)}>
+                      <Text style={styles.addMoneyText}>Add money</Text>
                     </Pressable>
-                    <Pressable style={styles.actionBtn} onPress={() => setForm({ mode: 'edit', goal })}>
-                      <Ionicons name="pencil-outline" size={15} color={colors.muted} />
-                      <Text style={[styles.actionText, { color: colors.muted }]}>Edit</Text>
-                    </Pressable>
-                    <Pressable style={styles.actionBtn} onPress={() => setDeleteTarget(goal)}>
-                      <Ionicons name="trash-outline" size={15} color={colors.danger} />
-                    </Pressable>
+                    <View style={{ flexDirection: 'row', gap: space.xs }}>
+                      <Pressable style={styles.iconBtn} onPress={() => setForm({ mode: 'edit', goal })} hitSlop={6}>
+                        <Ionicons name="create-outline" size={18} color={colors.muted} />
+                      </Pressable>
+                      <Pressable style={styles.iconBtn} onPress={() => setDeleteTarget(goal)} hitSlop={6}>
+                        <Ionicons name="trash-outline" size={18} color={colors.muted} />
+                      </Pressable>
+                    </View>
                   </View>
-                ) : (
-                  <Pressable style={styles.actionBtn} onPress={() => setDeleteTarget(goal)}>
-                    <Ionicons name="trash-outline" size={15} color={colors.danger} />
-                    <Text style={[styles.actionText, { color: colors.danger }]}>Delete</Text>
-                  </Pressable>
-                )}
+                ) : null}
               </View>
             );
           })}
@@ -141,7 +148,7 @@ export function GoalsView() {
           setForm({ mode: 'create' });
         }}
       >
-        <Ionicons name="add" size={28} color="#fff" />
+        <Ionicons name="add" size={26} color={colors.onPrimary} />
       </Pressable>
 
       <GoalForm
@@ -186,72 +193,84 @@ export function GoalsView() {
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 14,
-    marginBottom: 10,
-  },
-  cardTop: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
-  cardTitle: { fontSize: 16, fontWeight: '700', color: colors.text },
-  cardSub: { fontSize: 12, color: colors.muted, marginTop: 2 },
+  cardTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: space.sm },
+  cardTitle: { fontFamily: fonts.title, fontSize: 17, lineHeight: 22, color: colors.text },
+  cardSub: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText },
+  pct: { fontFamily: fonts.label, fontSize: 11, color: colors.mutedText },
   achievedBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryTint,
     borderRadius: radius.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingHorizontal: space.sm,
+    paddingVertical: 3,
   },
-  achievedText: { color: '#fff', fontSize: 11, fontWeight: '700' },
-  amounts: { fontSize: 15, fontWeight: '700', marginBottom: 8 },
-  actions: { flexDirection: 'row', alignItems: 'center', marginTop: 12, gap: 16 },
-  actionBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 4 },
-  actionText: { fontSize: 13, fontWeight: '600', color: colors.primaryDark },
+  achievedText: { color: colors.primaryTintText, fontFamily: fonts.label, fontSize: 11 },
+  amounts: { fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.text },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: space.xs,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+  },
+  addMoneyBtn: {
+    backgroundColor: colors.primaryTint,
+    borderRadius: radius.pill,
+    paddingHorizontal: space.md,
+    paddingVertical: space.xs + 2,
+  },
+  addMoneyText: { color: colors.primaryTintText, fontFamily: fonts.label, fontSize: 12 },
+  iconBtn: { padding: space.xs },
   addBtn: {
     backgroundColor: colors.primary,
     borderRadius: radius.pill,
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    marginTop: 16,
+    paddingHorizontal: space.xl,
+    paddingVertical: space.md,
+    marginTop: space.lg,
   },
-  addBtnText: { color: '#fff', fontWeight: '700' },
+  addBtnText: { color: colors.onPrimary, fontFamily: fonts.label, fontSize: 15 },
   fab: {
     position: 'absolute',
-    right: 20,
-    bottom: 20,
+    right: space.margin,
+    bottom: 84,
     width: 56,
     height: 56,
     borderRadius: 28,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 4,
+    elevation: 6,
+    shadowColor: '#0F1B2D',
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
   },
   celebrateBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(15,27,45,0.55)',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 32,
+    padding: space.xl,
   },
   celebrateCard: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
-    padding: 28,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: space.xl,
     alignItems: 'center',
     width: '100%',
   },
-  celebrateTitle: { fontSize: 22, fontWeight: '800', color: colors.text, marginTop: 8 },
-  celebrateSub: { fontSize: 14, color: colors.muted, textAlign: 'center', marginTop: 6, marginBottom: 18 },
+  celebrateTitle: { fontFamily: fonts.headline, fontSize: 22, color: colors.text, marginTop: space.sm },
+  celebrateSub: { fontFamily: fonts.body, fontSize: 14, color: colors.mutedText, textAlign: 'center', marginTop: space.sm, marginBottom: space.lg },
   celebrateBtn: {
     backgroundColor: colors.primary,
     borderRadius: radius.pill,
-    paddingHorizontal: 32,
-    paddingVertical: 12,
+    paddingHorizontal: space.xl,
+    paddingVertical: space.md,
   },
-  celebrateBtnText: { color: '#fff', fontWeight: '700', fontSize: 16 },
+  celebrateBtnText: { color: colors.onPrimary, fontFamily: fonts.label, fontSize: 16 },
 });
