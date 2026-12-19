@@ -6,7 +6,7 @@
 // Moods: happy (waves), thinking, worried, celebrating (jumps, sparkles).
 // Layers: waving arm (rotates) -> body + face (floats, blinks) -> sparkles.
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { Image, Platform, StyleSheet } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -206,6 +206,18 @@ export function Nemo({ size = 160, mood = 'happy' }: { size?: number; mood?: Moo
   }));
 
   const viewBox = `0 0 ${W} ${H}`;
+
+  // react-native-svg gradients don't render on web — fall back to the static mascot
+  if (Platform.OS === 'web') {
+    return (
+      <Image
+        accessibilityLabel="Nemo"
+        source={require('../assets/nemo.png')}
+        style={{ width: w, height: h }}
+        resizeMode="contain"
+      />
+    );
+  }
 
   return (
     <Animated.View

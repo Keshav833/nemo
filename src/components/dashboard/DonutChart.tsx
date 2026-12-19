@@ -30,15 +30,18 @@ const CY = SIZE / 2;
 
 // Point on the circle at `angle` radians measured clockwise from 12 o'clock
 function point(angle: number) {
+  'worklet';
   return { x: CX + R * Math.sin(angle), y: CY - R * Math.cos(angle) };
 }
 
-// Pie-slice path from angle a1 to a2 (radians, clockwise from top)
+// Open arc path from angle a1 to a2 (radians, clockwise from top).
+// Rendered as a stroke so slices form a ring with round caps, not a pie.
 function arcD(a1: number, a2: number): string {
+  'worklet';
   const p1 = point(a1);
   const p2 = point(a2);
   const largeArc = a2 - a1 > Math.PI ? 1 : 0;
-  return `M ${CX} ${CY} L ${p1.x} ${p1.y} A ${R} ${R} 0 ${largeArc} 1 ${p2.x} ${p2.y} Z`;
+  return `M ${p1.x} ${p1.y} A ${R} ${R} 0 ${largeArc} 1 ${p2.x} ${p2.y}`;
 }
 
 function DonutSegment({
@@ -65,7 +68,16 @@ function DonutSegment({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <AnimatedPath d="" animatedProps={anim} fill={color} />;
+  return (
+    <AnimatedPath
+      d=""
+      animatedProps={anim}
+      stroke={color}
+      strokeWidth={STROKE}
+      strokeLinecap="round"
+      fill="none"
+    />
+  );
 }
 
 export function DonutChart({ slices, total, estimated }: { slices: CategorySlice[]; total: number; estimated: boolean }) {

@@ -1,10 +1,7 @@
 // Home dashboard: gradient hero (greeting + available + stats), spending
-// donut, budget/goals progress, recent transactions, insights, Ask Nemo FAB.
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+// donut, budget/goals progress, recent transactions, insights.
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import * as Haptics from 'expo-haptics';
 import { EmptyState, ErrorState } from '../../../components/feedback';
 import { Skeleton } from '../../../components/dashboard/bits';
 import { SummaryCard } from '../../../components/dashboard/SummaryCard';
@@ -38,7 +35,6 @@ function DashboardSkeleton() {
 }
 
 export default function Home() {
-  const router = useRouter();
   const { loading, error, data, reload } = useDashboard();
 
   return (
@@ -87,18 +83,6 @@ export default function Home() {
           </>
         ) : null}
       </ScrollView>
-
-      {/* Floating "Ask Nemo" pill -> Nemo chat tab */}
-      <Pressable
-        style={({ pressed }) => [styles.fab, pressed && { opacity: 0.85 }]}
-        onPress={() => {
-          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-          router.push('/nemo');
-        }}
-      >
-        <Ionicons name="chatbubble" size={17} color={colors.onPrimary} />
-        <Text style={styles.fabText}>Ask Nemo</Text>
-      </Pressable>
     </SafeAreaView>
   );
 }
@@ -118,22 +102,4 @@ const styles = StyleSheet.create({
   cardTitle: { fontFamily: fonts.title, fontSize: 17, lineHeight: 22, color: colors.text },
   cardHint: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText },
   emptyText: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText, textAlign: 'center', paddingVertical: space.lg },
-  fab: {
-    position: 'absolute',
-    right: space.margin,
-    bottom: 96,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    backgroundColor: colors.primary,
-    borderRadius: radius.pill,
-    paddingHorizontal: space.lg,
-    paddingVertical: space.md,
-    elevation: 6,
-    shadowColor: '#0F1B2D',
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-  },
-  fabText: { color: colors.onPrimary, fontFamily: fonts.label, fontSize: 15 },
 });
