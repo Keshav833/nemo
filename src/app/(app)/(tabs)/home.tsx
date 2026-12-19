@@ -2,7 +2,9 @@
 // donut, budget/goals progress, recent transactions, insights.
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Redirect } from 'expo-router';
 import { EmptyState, ErrorState } from '../../../components/feedback';
+import { FirstRun } from '../../../components/FirstRun';
 import { Skeleton } from '../../../components/dashboard/bits';
 import { SummaryCard } from '../../../components/dashboard/SummaryCard';
 import { DonutChart } from '../../../components/dashboard/DonutChart';
@@ -37,6 +39,12 @@ function DashboardSkeleton() {
 export default function Home() {
   const { loading, error, data, reload } = useDashboard();
 
+  // First run (or a returning user who hasn't finished setup) goes through
+  // the conversational onboarding before seeing the dashboard.
+  if (data && !data.onboardingCompleted) {
+    return <Redirect href="/(app)/onboarding" />;
+  }
+
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <ScrollView
@@ -51,6 +59,8 @@ export default function Home() {
           <>
             {/* Gradient hero: greeting + available + 2x2 stats */}
             <SummaryCard data={data} />
+
+            {data.userId ? <FirstRun userId={data.userId} /> : null}
 
             {isBrandNew(data) ? (
               <View style={{ marginTop: space.section }}>

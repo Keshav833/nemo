@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding 1 — Work — Nemo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bdd4797b6b2b7d4b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F6F8F7',
+        'on-surface': '#0F1B2D',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F1B2D',
+        'surface-subtle': '#EDF2F0',
+        'on-surface-subtle': '#3C4A42',
+        'muted': '#6B7A90',
+        'border': '#E3E8E6',
+        'primary': '#12B886',
+        'on-primary': '#002115',
+        'primary-dark': '#0B8F69',
+        'primary-container': '#BDFFDE',
+        'on-primary-container': '#002115',
+        'primary-tint': '#E5F4EA',
+        'on-primary-tint': '#003826',
+        'danger': '#E5484D',
+        'on-danger': '#181818',
+        'danger-container': '#FFEDEB',
+        'on-danger-container': '#92011A',
+        'warning': '#D97707',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'danger-text': '#B5242F',
+        'warning-text': '#904D00',
+        'muted-text': '#5A697E',
+        'primary-text': '#006C4D',
+        'neutral-90': '#D7E3FC',
+        'neutral-80': '#BBC7DF',
+        'neutral-50': '#6C778D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '22px',
+        'pill': '999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '280ms',
+        'chart-sweep': '550ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+        'chart-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'chart-sweep': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-md mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+    <!-- Top Back + Progress -->
+    <header class="flex items-center gap-gutter-md">
+      <a href="../welcome/Welcome.html" aria-label="Go back" class="w-10 h-10 rounded-pill bg-surface-card border border-border flex items-center justify-center text-on-surface shadow-sm hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-label text-label-sm text-primary-text tracking-wide" data-design-text-token="label-sm">QUESTION 1 OF 6</span>
+      <div class="flex-1 h-2 rounded-pill bg-surface-subtle overflow-hidden">
+        <div class="h-full w-1/6 rounded-pill bg-primary"></div>
+      </div>
+    </header>
+
+    <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+      What best describes your work right now?
+    </h1>
+
+    <!-- Friendly Nemo Note Card -->
+    <div class="bg-surface-card rounded-md border border-border p-gutter-md shadow-sm flex items-center gap-gutter-md">
+      <div class="w-10 h-10 shrink-0 flex items-center justify-center" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="52" r="38" fill="#12B886"></circle>
+          <ellipse cx="38" cy="30" rx="10" ry="5" transform="rotate(-24 38 30)" fill="#FFFFFF" opacity="0.45"></ellipse>
+          <circle cx="38" cy="48" r="5" fill="#0F1B2D"></circle>
+          <circle cx="36.5" cy="46.5" r="1.8" fill="#FFFFFF"></circle>
+          <circle cx="62" cy="48" r="5" fill="#0F1B2D"></circle>
+          <circle cx="60.5" cy="46.5" r="1.8" fill="#FFFFFF"></circle>
+          <ellipse cx="29" cy="56" rx="4.5" ry="2.5" fill="#FF8986" opacity="0.65"></ellipse>
+          <ellipse cx="71" cy="56" rx="4.5" ry="2.5" fill="#FF8986" opacity="0.65"></ellipse>
+          <path d="M43 58 Q50 64 57 58" stroke="#0F1B2D" stroke-width="3" stroke-linecap="round" fill="none"></path>
+        </svg>
+      </div>
+      <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+        This only changes the questions that follow. It doesn&#39;t put a label on you.
+      </p>
+    </div>
+
+    <!-- 4 Single-Select Option Cards -->
+    <div class="flex flex-col gap-gutter-md">
+      <a href="../onboarding-2/OnboardingIncome.html" class="bg-surface-card rounded-lg border border-primary bg-primary-tint/40 p-gutter-lg shadow-sm flex items-center gap-gutter-md hover:bg-primary-tint transition-colors">
+        <span class="w-12 h-12 rounded-md bg-primary-tint text-primary-text flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">work_outline</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Employed</span>
+          <span class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">I get a regular paycheck</span>
+        </div>
+      </a>
+
+      <a href="../onboarding-2/OnboardingIncome.html" class="bg-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex items-center gap-gutter-md hover:border-primary hover:bg-primary-tint/30 transition-colors">
+        <span class="w-12 h-12 rounded-md bg-neutral-90 text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">storefront</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Self-employed</span>
+          <span class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Income changes month to month</span>
+        </div>
+      </a>
+
+      <a href="../onboarding-2/OnboardingIncome.html" class="bg-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex items-center gap-gutter-md hover:border-primary hover:bg-primary-tint/30 transition-colors">
+        <span class="w-12 h-12 rounded-md bg-warning-container text-warning-text flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Student</span>
+          <span class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">I&#39;m studying, with some income</span>
+        </div>
+      </a>
+
+      <a href="../onboarding-2/OnboardingIncome.html" class="bg-surface-card rounded-lg border border-border p-gutter-lg shadow-sm flex items-center gap-gutter-md hover:border-primary hover:bg-primary-tint/30 transition-colors">
+        <span class="w-12 h-12 rounded-md bg-danger-container text-danger-text flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">hourglass_empty</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Between roles</span>
+          <span class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">I&#39;m figuring the next step out</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+
+</body></html>

@@ -35,6 +35,8 @@ export interface Insight {
 }
 
 export interface DashboardData {
+  userId: string | null;
+  onboardingCompleted: boolean;
   name: string | null;
   savings: number | null; // ACTUAL (profiles.current_savings)
   incomeMonthly: number; // ESTIMATED (normalised incomes)
@@ -231,6 +233,8 @@ function assemble(input: {
   });
 
   return {
+    userId: profile?.id ?? null,
+    onboardingCompleted: profile?.onboarding_completed === true,
     name: profile?.name ?? null,
     savings: profile?.current_savings != null ? Number(profile.current_savings) : null,
     incomeMonthly,

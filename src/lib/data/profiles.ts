@@ -7,6 +7,8 @@ export interface Profile {
   user_id?: string;
   name: string | null;
   current_savings: number | null;
+  // Onboarding columns (written by src/lib/data/onboarding.ts)
+  onboarding_completed?: boolean | null;
 }
 
 // Returns null when the user has no profile row yet (brand-new account).
