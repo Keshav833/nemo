@@ -12,6 +12,7 @@ import { formatINR } from '../../lib/money';
 import { colors, fonts, radius, space } from '../../lib/theme';
 import { listBudgets, type Budget } from '../../lib/data/budgets';
 import { listExpenses } from '../../lib/data/transactions';
+import { useDataVersionReload } from '../../lib/data-version';
 
 interface BudgetRow {
   category: string; // 'overall' or a category key
@@ -69,6 +70,7 @@ export function BudgetsView({ month }: { month: string }) {
   useEffect(() => {
     load();
   }, [load]);
+  useDataVersionReload(load);
 
   // Build one row per category plus the overall row
   const rows = useMemo<BudgetRow[]>(() => {

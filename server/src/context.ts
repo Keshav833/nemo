@@ -234,8 +234,10 @@ export async function buildFinancialData(supabase: SupabaseClient, userId: strin
   const spent = round2([...spentByCat.values()].reduce((a, b) => a + b, 0));
   const subscriptionsTotal = round2(spentByCat.get('subscriptions') ?? 0);
 
-  // 10 most recent transactions (any month, both types)
+  // 10 most recent CONFIRMED transactions (any month, both types) —
+  // unconfirmed statement imports must never leak into chat context.
   const recent = transactions
+    .filter((t) => t.is_confirmed === true)
     .slice()
     .sort((a, b) => String(b.occurred_on ?? '').localeCompare(String(a.occurred_on ?? '')))
     .slice(0, 10)

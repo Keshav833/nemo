@@ -13,6 +13,7 @@ import { Nemo } from '../Nemo';
 import { formatINR } from '../../lib/money';
 import { colors, fonts, radius, space } from '../../lib/theme';
 import { deleteGoal, listGoals, type SavingsGoal } from '../../lib/data/goals';
+import { useDataVersionReload } from '../../lib/data-version';
 
 const CARD = {
   backgroundColor: colors.card,
@@ -47,6 +48,7 @@ export function GoalsView() {
   useEffect(() => {
     load();
   }, [load]);
+  useDataVersionReload(load);
 
   async function confirmDelete() {
     if (!deleteTarget) return;

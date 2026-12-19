@@ -12,6 +12,7 @@ import { listExpenses, listRecentTransactions, type Transaction } from './data/t
 import { listIncomes } from './data/incomes';
 import { listBudgets, type Budget } from './data/budgets';
 import { listGoals, type SavingsGoal } from './data/goals';
+import { useDataVersionReload } from './data-version';
 
 export interface CategorySlice {
   category: string;
@@ -102,6 +103,9 @@ export function useDashboard(): DashboardState {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Refresh when data changes elsewhere (e.g. confirming a bank statement)
+  useDataVersionReload(load);
 
   // --- Nemo's mood + one-liner ---
   let mood: Mood = 'happy';

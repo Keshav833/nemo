@@ -37,3 +37,26 @@ export async function sendChatMessage(conversationId: string | null, message: st
   }
   return body as ChatResponse;
 }
+
+// Kick off server-side bank-statement extraction (POST /statements/process).
+// Returns after the server accepts the job (202); the app then polls the
+// statements row until status is 'review' or 'failed'.
+export async function processStatement(statementId: string): Promise<void> {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new Error('Not signed in');
+
+  const res = await fetch(`${API_URL}/statements/process`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ statementId }),
+  });
+
+  const body = (await res.json().catch(() => null)) as { error?: string } | null;
+  if (!res.ok) {
+    throw new Error(body?.error ?? `Statement request failed (${res.status})`);
+  }
+}

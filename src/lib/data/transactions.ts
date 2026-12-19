@@ -16,6 +16,7 @@ export interface Transaction {
   occurred_on: string; // YYYY-MM-DD
   source: TransactionSource;
   is_confirmed: boolean;
+  statement_id?: string | null;
 }
 
 // List expense transactions inside a "YYYY-MM" month, newest first.
@@ -26,6 +27,7 @@ export async function listExpenses(month: string, category?: string): Promise<Tr
     .from('transactions')
     .select('*')
     .eq('type', 'expense')
+    .eq('is_confirmed', true) // unconfirmed statement imports stay invisible
     .gte('occurred_on', start)
     .lte('occurred_on', end)
     .order('occurred_on', { ascending: false });
@@ -84,6 +86,11 @@ export async function deleteExpense(id: string): Promise<void> {
 // used by the dashboard "Recent" section.
 export async function listRecentTransactions(limit = 5): Promise<Transaction[]> {
   return unwrap(
-    await supabase.from('transactions').select('*').order('occurred_on', { ascending: false }).limit(limit)
+    await supabase
+      .from('transactions')
+      .select('*')
+      .eq('is_confirmed', true)
+      .order('occurred_on', { ascending: false })
+      .limit(limit)
   ) as unknown as Transaction[];
 }

@@ -8,8 +8,10 @@ Node.js + TypeScript Express backend that powers Nemo's AI chat. It verifies the
 |---|---|---|---|
 | GET | `/health` | — | `{ ok: true }` |
 | POST | `/chat` | `Authorization: Bearer <supabase access token>` | Body: `{ conversationId?, message }` → `{ conversationId, reply, mood, suggestions }` |
+| POST | `/statements/process` | Bearer token | Body: `{ statementId }` → `202 { status: 'processing' }`; extraction runs async, poll the `statements` row until `review`/`failed` |
+| POST | `/statements/:id/confirm` | Bearer token | Marks the statement's unconfirmed rows `is_confirmed=true`, sets status `confirmed` → `{ confirmed: n }` |
 
-`POST /chat` is rate-limited to 20 requests/minute per user and accepts bodies up to 10 KB.
+`POST /chat` is rate-limited to 20 requests/minute per user; statement endpoints are limited to 5/minute. Bodies are capped at 10 KB.
 
 ## Setup
 
@@ -63,3 +65,9 @@ The app sends the signed-in user's Supabase access token in the `Authorization` 
 3. `src/context.ts` computes `FINANCIAL_DATA` in code: normalised monthly income, this month's confirmed spending by category, budgets vs spent vs remaining, subscriptions, top categories, recent transactions, savings goals, savings/debt — plus a `missing` list flagging absent data. Each value is marked ACTUAL vs ESTIMATED.
 4. `src/prompt.ts` wraps that JSON in Nemo's system prompt (never invent figures, ₹ formatting, JSON-only reply with `mood` + `suggestions`).
 5. `src/ai.ts` calls Gemini, parses the JSON defensively, stores the assistant message, and returns the reply.
+
+## Bank-statement import (`src/statements.ts`)
+
+`POST /statements/process` downloads the PDF from the private `statements` storage bucket (path `{user_id}/{file}`, max 10 MB), sends it to Gemini as inline PDF data (works for scanned statements), validates the JSON with zod row-by-row, drops invalid rows, dedupes exact repeats, and inserts transactions with `source='statement'`, `is_confirmed=false`. Rows matching an existing transaction are still inserted but their ids are recorded in `summary.possibleDuplicateIds` so the app can badge them for review. Totals/byCategory/period are computed **in code**, never by the model. The `statements` row ends at `status='review'` with the `summary` jsonb, or `status='failed'` with a friendly `error_message` (password-protected PDF, no transactions, AI outage). Reprocessing is idempotent — previous unconfirmed rows are cleared first.
+
+Unconfirmed rows never appear in dashboard totals, budgets, or chat context — every query filters `is_confirmed = true`.

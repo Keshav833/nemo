@@ -16,6 +16,8 @@ import {
   listExpenses,
   type Transaction,
 } from '../../lib/data/transactions';
+import { useDataVersionReload } from '../../lib/data-version';
+import { useRouter } from 'expo-router';
 
 type SheetState = { mode: 'create' } | { mode: 'edit'; tx: Transaction } | null;
 
@@ -57,6 +59,9 @@ export function ExpensesView({ month }: { month: string }) {
   useEffect(() => {
     load();
   }, [load]);
+  useDataVersionReload(load);
+
+  const router = useRouter();
 
   // Group the flat list by date for section headers ("Today", "15 Dec", ...)
   const groups = useMemo(() => {
@@ -98,6 +103,24 @@ export function ExpensesView({ month }: { month: string }) {
           ))}
         </View>
       </ScrollView>
+
+      {/* Bank-statement import entry point */}
+      <Pressable
+        style={({ pressed }) => [styles.importCard, pressed && { opacity: 0.85 }]}
+        onPress={() => {
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          router.push('/statement');
+        }}
+      >
+        <View style={styles.importIcon}>
+          <Ionicons name="document-text" size={20} color={colors.primary} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.importTitle}>Upload bank statement</Text>
+          <Text style={styles.importSub}>Nemo reads the PDF and sorts your transactions</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+      </Pressable>
 
       {loading ? (
         <Loading label="Loading expenses…" />
@@ -193,6 +216,27 @@ const styles = StyleSheet.create({
   chipActive: { backgroundColor: colors.text, borderColor: colors.text },
   chipText: { fontFamily: fonts.label, fontSize: 12, color: colors.text },
   chipTextActive: { color: colors.card },
+  importCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.lg,
+    padding: space.md,
+    marginBottom: space.md,
+  },
+  importIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.primaryTint,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  importTitle: { fontFamily: fonts.label, fontSize: 14, color: colors.text },
+  importSub: { fontFamily: fonts.body, fontSize: 12, color: colors.mutedText, marginTop: 2 },
   totalRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm },
   total: { fontFamily: fonts.headline, fontSize: 20, lineHeight: 26, color: colors.text },
   totalHint: { fontFamily: fonts.body, fontSize: 13, color: colors.mutedText },

@@ -3,7 +3,9 @@ import cors from 'cors';
 import { rateLimit, ipKeyGenerator } from 'express-rate-limit';
 import { z } from 'zod';
 import { config } from './config';
-import { authClient, userClient } from './supabase';
+import { userClient } from './supabase';
+import { requireAuth, type AuthedRequest } from './auth';
+import { statementRouter } from './statements';
 import { buildFinancialData } from './context';
 import { buildSystemPrompt } from './prompt';
 import { generateNemoReply, type ChatMessage } from './ai';
@@ -27,32 +29,10 @@ app.get('/health', (_req, res) => {
   res.json({ ok: true });
 });
 
-// ---------- auth: verify the Supabase access token ----------
-interface AuthedRequest extends Request {
-  userId?: string;
-  accessToken?: string;
-}
+// Bank-statement import endpoints (see statements.ts)
+app.use('/statements', statementRouter);
 
-async function requireAuth(req: AuthedRequest, res: Response, next: NextFunction) {
-  const header = req.headers.authorization;
-  const token = header?.startsWith('Bearer ') ? header.slice(7) : null;
-  if (!token) {
-    res.status(401).json({ error: 'Missing Authorization bearer token' });
-    return;
-  }
-  try {
-    const { data, error } = await authClient.auth.getUser(token);
-    if (error || !data.user) {
-      res.status(401).json({ error: 'Invalid or expired session' });
-      return;
-    }
-    req.userId = data.user.id;
-    req.accessToken = token;
-    next();
-  } catch {
-    res.status(401).json({ error: 'Invalid or expired session' });
-  }
-}
+// ---------- auth lives in ./auth (shared with the statements router) ----------
 
 // 20 chat requests/minute per signed-in user
 const chatLimiter = rateLimit({

@@ -212,7 +212,7 @@ export function Nemo({ size = 160, mood = 'happy' }: { size?: number; mood?: Moo
     return (
       <Image
         accessibilityLabel="Nemo"
-        source={require('../assets/nemo.png')}
+        source={require('../assets/CheerfulNemo.png')}
         style={{ width: w, height: h }}
         resizeMode="contain"
       />

@@ -10,6 +10,7 @@ import { FREQUENCY_LABELS } from '../../lib/categories';
 import { formatINR, monthlyFromFrequency } from '../../lib/money';
 import { colors, fonts, radius, space } from '../../lib/theme';
 import { deleteIncome, listIncomes, type Income } from '../../lib/data/incomes';
+import { useDataVersionReload } from '../../lib/data-version';
 
 export function IncomeView() {
   const [incomes, setIncomes] = useState<Income[]>([]);
@@ -33,6 +34,7 @@ export function IncomeView() {
   useEffect(() => {
     load();
   }, [load]);
+  useDataVersionReload(load);
 
   const monthlyTotal = incomes.reduce((sum, i) => sum + monthlyFromFrequency(Number(i.amount), i.frequency), 0);
 
