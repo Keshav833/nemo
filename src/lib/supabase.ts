@@ -3,15 +3,20 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
 
-// Fail fast at startup if env vars are missing, naming the variable (never
-// its value) so the problem is obvious instead of a silent blank screen.
+// Never throw at import time — a missing env var in a release build would
+// crash before any UI can render. Instead export `configError` so the root
+// layout can show a readable message, and build the client with syntactically
+// valid placeholders (it will never be used when configError is set).
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
-if (!url) throw new Error('Missing environment variable: EXPO_PUBLIC_SUPABASE_URL');
-if (!anonKey) throw new Error('Missing environment variable: EXPO_PUBLIC_SUPABASE_ANON_KEY');
+export const configError: string | null = !url
+  ? 'EXPO_PUBLIC_SUPABASE_URL'
+  : !anonKey
+    ? 'EXPO_PUBLIC_SUPABASE_ANON_KEY'
+    : null;
 
-export const supabase = createClient(url, anonKey, {
+export const supabase = createClient(url ?? 'https://placeholder.supabase.co', anonKey ?? 'placeholder-anon-key', {
   auth: {
     storage: AsyncStorage,
     autoRefreshToken: true,

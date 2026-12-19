@@ -3,12 +3,12 @@
 import { StyleSheet, View } from 'react-native';
 import { colors, radius } from '../lib/theme';
 
-export function ProgressBar({ ratio, height = 8 }: { ratio: number; height?: number }) {
+export function ProgressBar({ ratio, height = 8, color }: { ratio: number; height?: number; color?: string }) {
   const pct = Math.min(ratio, 1);
-  const color = ratio >= 1 ? colors.danger : ratio >= 0.8 ? colors.warning : colors.primary;
+  const fill = color ?? (ratio >= 1 ? colors.danger : ratio >= 0.8 ? colors.warning : colors.primary);
   return (
     <View style={[styles.track, { height, borderRadius: radius.pill }]}>
-      <View style={[styles.fill, { width: `${pct * 100}%`, backgroundColor: color, borderRadius: radius.pill }]} />
+      <View style={[styles.fill, { width: `${pct * 100}%`, backgroundColor: fill, borderRadius: radius.pill }]} />
     </View>
   );
 }
